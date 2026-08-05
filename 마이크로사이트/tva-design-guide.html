@@ -1,0 +1,470 @@
+<meta charset="utf-8">
+<title>TVA Design System — 디자인 가이드</title>
+<style>
+:root{
+  /* ---- surface ---- */
+  --void:#07 0402; --void:#070402;
+  --screen:#120A05;
+  --panel:#1C1009;
+  --panel2:#241509;
+  --line:#3A2413;
+  --line2:#55351C;
+
+  /* ---- phosphor ---- */
+  --amber:#FF9E2C;
+  --amber-hi:#FFEDAC;
+  --amber-dim:#A85F14;
+  --amber-ghost:#5C3410;
+
+  /* ---- brand tiles ---- */
+  --burnt:#C1571F;
+  --orange:#823C00;
+  --ochre:#78460A;
+  --gold:#D4B25C;
+  --rust:#6E1E0A;
+  --brick:#46140A;
+  --bone:#DCDCC8;
+  --cream:#EFE3CC;
+
+  --txt:#F2E4CC;
+  --sub:#B99A6E;
+  --dim:#8A6A44;
+  --faint:#5C4326;
+
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);color:var(--txt);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.30) 0 1px,transparent 1px 3px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:98;
+  background:radial-gradient(ellipse at 50% 35%,transparent 40%,rgba(0,0,0,.6) 100%)}
+.mono{font-family:var(--mono)}
+
+/* ============ TVA UI PRIMITIVES ============ */
+.tva-menubar{display:flex;gap:26px;padding:7px 16px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:2px;color:var(--amber-dim)}
+.tva-menubar span:first-child{color:var(--amber)}
+
+.tva-panel{border:1px solid var(--line2);background:var(--screen);position:relative}
+.tva-panel::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(var(--amber-ghost) .5px,transparent .6px);
+  background-size:4px 4px;opacity:.16}
+
+.tva-strip{background:var(--amber);color:#180B02;font-family:var(--mono);font-size:10px;
+  letter-spacing:2.2px;padding:4px 12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.tva-strip .r{margin-left:auto;font-weight:400;opacity:.72}
+
+.tva-chip{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:9.5px;
+  letter-spacing:1.2px;padding:3px 8px;border:1px solid var(--line2);color:var(--sub);background:transparent}
+.tva-chip.on{background:var(--amber);border-color:var(--amber);color:#180B02;font-weight:700}
+.tva-chip.alert{border-color:var(--burnt);color:var(--burnt)}
+
+.tva-key{display:inline-grid;place-items:center;min-width:34px;padding:3px 6px;border:1px solid var(--line2);
+  font-family:var(--mono);font-size:9px;letter-spacing:1px;color:var(--amber-dim);background:#160C05}
+.tva-key.lit{background:var(--amber);color:#180B02;border-color:var(--amber);font-weight:700}
+
+.tva-glow{text-shadow:0 0 8px rgba(255,158,44,.55),0 0 22px rgba(255,158,44,.22)}
+
+/* ============ page chrome ============ */
+header{position:sticky;top:0;z-index:50;background:rgba(7,4,2,.95);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.hb{max-width:1240px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.wm{display:flex;align-items:baseline;gap:2px;font-family:var(--sans);font-weight:900;font-size:30px;
+  letter-spacing:-2px;color:var(--cream);line-height:1}
+.wm .a{position:relative;display:inline-block;transform:skewX(-9deg)}
+.hb .meta{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--dim);line-height:1.7}
+.hb .sp{flex:1}
+
+.wrap{max-width:1240px;margin:0 auto;padding:30px 28px 90px}
+section{margin-bottom:46px}
+h2{font-size:12px;font-family:var(--mono);letter-spacing:3px;color:var(--amber);margin:0 0 6px;
+  display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.sdesc{font-size:13px;color:var(--sub);line-height:1.75;margin:0 0 20px;max-width:760px}
+h3{font-size:11px;font-family:var(--mono);letter-spacing:2px;color:var(--dim);margin:26px 0 12px}
+
+/* swatches */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.sw{border:1px solid var(--line);background:var(--panel)}
+.sw .c{height:78px;position:relative}
+.sw .c i{position:absolute;left:8px;bottom:7px;font-family:var(--mono);font-size:9px;letter-spacing:1px;
+  color:rgba(0,0,0,.55);font-style:normal;font-weight:700}
+.sw .c.dk i{color:rgba(255,225,190,.6)}
+.sw .b{padding:9px 10px 11px}
+.sw .n{font-size:12px;font-weight:700;letter-spacing:-.2px}
+.sw .h{font-family:var(--mono);font-size:10px;color:var(--amber);margin-top:3px;letter-spacing:.6px}
+.sw .u{font-size:10.5px;color:var(--dim);margin-top:5px;line-height:1.5}
+
+/* motif */
+.motif-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:16px}
+.motif{border:1px solid var(--line);background:var(--panel)}
+.motif .art{height:186px;display:grid;place-items:center;overflow:hidden;background:var(--screen);position:relative}
+.motif .cap{padding:11px 13px;border-top:1px solid var(--line)}
+.motif .cap b{display:block;font-size:12.5px;margin-bottom:4px}
+.motif .cap p{margin:0;font-size:10.5px;color:var(--dim);line-height:1.6}
+
+/* type scale */
+.type-row{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.type-row .k{font-family:var(--mono);font-size:9.5px;letter-spacing:1.4px;color:var(--dim);padding-top:6px;line-height:1.7}
+
+/* components */
+.comp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.demo{border:1px solid var(--line);background:var(--panel);padding:16px}
+.demo .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:1.6px;color:var(--dim);margin-bottom:12px}
+
+table.spec{width:100%;border-collapse:collapse;font-size:12px}
+table.spec th{font-family:var(--mono);font-size:9.5px;letter-spacing:1.4px;color:var(--amber);
+  text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2)}
+table.spec td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:top}
+table.spec td:first-child{color:var(--txt);font-weight:600;white-space:nowrap}
+table.spec code{font-family:var(--mono);font-size:11px;color:var(--amber)}
+
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rule{border:1px solid var(--line);background:var(--panel);padding:16px 18px}
+.rule.do{border-left:2px solid var(--amber)}
+.rule.dont{border-left:2px solid var(--burnt)}
+.rule h4{margin:0 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:2px}
+.rule.do h4{color:var(--amber)} .rule.dont h4{color:var(--burnt)}
+.rule ul{margin:0;padding-left:16px} .rule li{font-size:12px;color:var(--sub);line-height:1.85}
+
+footer{max-width:1240px;margin:0 auto;padding:22px 28px 50px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;color:var(--faint);line-height:1.9;letter-spacing:.3px}
+footer b{color:var(--dim)}
+@media(max-width:720px){ .rules{grid-template-columns:1fr} .type-row{grid-template-columns:1fr} }
+</style>
+
+<header>
+  <div class="hb">
+    <div class="wm">T<span class="a">V</span>A</div>
+    <div class="meta">TIME VARIANCE AUTHORITY<br>DESIGN SYSTEM v1.0 — 2026.08</div>
+    <div class="sp"></div>
+    <div class="meta" style="text-align:right">WE-AR PRODUCTION TECHNOLOGY<br>〈AVENGERS: DOOMSDAY〉 CAMPAIGN</div>
+  </div>
+  <div class="tva-menubar"><span>FILE</span><span>EDIT</span><span>VIEW</span><span>MODE</span><span>FUNC</span><span>HELP</span></div>
+</header>
+
+<div class="wrap">
+
+<!-- ===================== 00 OVERVIEW ===================== -->
+<section>
+  <h2>00 — DESIGN PRINCIPLE</h2>
+  <p class="sdesc">
+    TVA의 시각 언어는 <b style="color:var(--txt)">"미래를 관리하는 낡은 관공서"</b> 라는 모순에서 나옵니다.
+    1970년대 미국 관공서의 서류 문화 · 브루탈리즘 건축 · 앰버 인광(phosphor) CRT 단말기가 결합된 레트로 관료제 미감이며,
+    화려함이 아니라 <b style="color:var(--txt)">절차 · 기록 · 통제</b>의 인상을 만드는 것이 목적입니다.
+    캠페인 전 접점(웹 · 옥외 · 팝업 · 인쇄물)은 이 원칙 아래 통일합니다.
+  </p>
+  <div class="rules">
+    <div class="rule do">
+      <h4>▸ 이 시스템이 만드는 인상</h4>
+      <ul>
+        <li>광고가 아니라 <b>기관의 공식 문서</b>처럼 보인다</li>
+        <li>모든 화면에 일련번호 · 타임스탬프가 붙어 있다</li>
+        <li>사용자는 소비자가 아니라 <b>소집된 요원</b>이다</li>
+        <li>따뜻한 앰버 단색 — 차가운 SF가 아닌 아날로그 관료제</li>
+      </ul>
+    </div>
+    <div class="rule dont">
+      <h4>▸ 피해야 할 것</h4>
+      <ul>
+        <li>블루/시안 계열 하이테크 SF 톤 (정반대 인상)</li>
+        <li>둥근 모서리 · 그라데이션 버튼 · 드롭섀도</li>
+        <li>여백 없는 화려한 레이아웃 — TVA는 건조하다</li>
+        <li>친근한 마케팅 카피체 — 통보체를 쓴다</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 01 PALETTE ===================== -->
+<section>
+  <h2>01 — COLOR PALETTE</h2>
+  <p class="sdesc">원본 레퍼런스 이미지(TVA 브랜드 모자이크 · 템패드 · CRT 단말기)에서 직접 추출한 값을 화면 출력용으로 정규화했습니다.
+     전체가 <b style="color:var(--txt)">단일 난색 계열</b>이며, 채도 대비가 아니라 명도 대비로 위계를 만듭니다.</p>
+
+  <h3>A. 인광 (PHOSPHOR) — 텍스트 · 스트로크 · 발광</h3>
+  <div class="sw-grid">
+    <div class="sw"><div class="c" style="background:#FF9E2C"><i>PRIMARY</i></div><div class="b">
+      <div class="n">Amber</div><div class="h">#FF9E2C</div><div class="u">기본 텍스트 · 테두리 · 활성 상태. 시스템의 90%</div></div></div>
+    <div class="sw"><div class="c" style="background:#FFEDAC"><i>HIGHLIGHT</i></div><div class="b">
+      <div class="n">Amber Hot</div><div class="h">#FFEDAC</div><div class="u">발광 코어 · 핵심 수치 · 선택 강조</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#A85F14"><i>DIM</i></div><div class="b">
+      <div class="n">Amber Dim</div><div class="h">#A85F14</div><div class="u">비활성 레이블 · 보조 UI</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#5C3410"><i>GHOST</i></div><div class="b">
+      <div class="n">Amber Ghost</div><div class="h">#5C3410</div><div class="u">도트 메시 텍스처 · 배경 격자</div></div></div>
+  </div>
+
+  <h3>B. 브랜드 타일 — 모자이크 · 그래픽 면 · 인쇄물</h3>
+  <div class="sw-grid">
+    <div class="sw"><div class="c" style="background:#C1571F"><i>BURNT</i></div><div class="b">
+      <div class="n">Burnt Orange</div><div class="h">#C1571F</div><div class="u">경고 · 적대 · 강조 면</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#823C00"><i>ORANGE</i></div><div class="b">
+      <div class="n">Deep Orange</div><div class="h">#823C00</div><div class="u">모자이크 주조색 (최다 면적)</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#78460A"><i>OCHRE</i></div><div class="b">
+      <div class="n">Ochre</div><div class="h">#78460A</div><div class="u">모자이크 보조 · 패널 면</div></div></div>
+    <div class="sw"><div class="c" style="background:#D4B25C"><i>GOLD</i></div><div class="b">
+      <div class="n">Gold</div><div class="h">#D4B25C</div><div class="u">황동 집기 · 안정 상태</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#6E1E0A"><i>RUST</i></div><div class="b">
+      <div class="n">Rust</div><div class="h">#6E1E0A</div><div class="u">모자이크 · 위험 구역</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#46140A"><i>BRICK</i></div><div class="b">
+      <div class="n">Brick</div><div class="h">#46140A</div><div class="u">모자이크 최암부 · 둠 영역</div></div></div>
+    <div class="sw"><div class="c" style="background:#DCDCC8"><i>BONE</i></div><div class="b">
+      <div class="n">Bone</div><div class="h">#DCDCC8</div><div class="u">TVA 워드마크 전용 · 최상위 대비</div></div></div>
+    <div class="sw"><div class="c" style="background:#EFE3CC"><i>CREAM</i></div><div class="b">
+      <div class="n">Paper Cream</div><div class="h">#EFE3CC</div><div class="u">서류 · 인쇄물 · 요원증 바탕</div></div></div>
+  </div>
+
+  <h3>C. 서피스 — 화면 · 패널 · 라인</h3>
+  <div class="sw-grid">
+    <div class="sw"><div class="c dk" style="background:#070402"><i>VOID</i></div><div class="b">
+      <div class="n">Void</div><div class="h">#070402</div><div class="u">최하단 배경 (검정 아님 — 갈색 기 있음)</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#120A05"><i>SCREEN</i></div><div class="b">
+      <div class="n">Screen</div><div class="h">#120A05</div><div class="u">CRT 화면 바탕</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#1C1009"><i>PANEL</i></div><div class="b">
+      <div class="n">Panel</div><div class="h">#1C1009</div><div class="u">카드 · 패널 면</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#3A2413"><i>LINE</i></div><div class="b">
+      <div class="n">Hairline</div><div class="h">#3A2413</div><div class="u">기본 1px 구분선</div></div></div>
+    <div class="sw"><div class="c dk" style="background:#55351C"><i>LINE-2</i></div><div class="b">
+      <div class="n">Hairline 2</div><div class="h">#55351C</div><div class="u">강조 테두리 · 입력 필드</div></div></div>
+  </div>
+
+  <h3>D. 상태 컬러 — 난색 계열 안에서만 운용</h3>
+  <table class="spec">
+    <tr><th>상태</th><th>컬러</th><th>사용</th></tr>
+    <tr><td>안정 STABLE</td><td><code>#D4B25C</code> Gold</td><td>원적 유지 · 정상 관측</td></tr>
+    <tr><td>관측 중 TRACKED</td><td><code>#FF9E2C</code> Amber</td><td>상시 추적 대상</td></tr>
+    <tr><td>시간선 이동 TRANSIT</td><td><code>#FFEDAC</code> Amber Hot</td><td>원적 이탈 · 이동 중</td></tr>
+    <tr><td>신호 소실 LOST</td><td><code>#8A6A44</code> Dim</td><td>추적 실패 · 분류 보류</td></tr>
+    <tr><td>적대 HOSTILE</td><td><code>#C1571F</code> Burnt</td><td>둠 · 위험 개체 (유일한 고채도 경고)</td></tr>
+  </table>
+</section>
+
+<!-- ===================== 02 TYPOGRAPHY ===================== -->
+<section>
+  <h2>02 — TYPOGRAPHY</h2>
+  <p class="sdesc">두 개의 서체군만 씁니다. <b style="color:var(--txt)">모노스페이스 전대문자</b>가 시스템 UI 전체를,
+     <b style="color:var(--txt)">Pretendard</b>가 한글 본문을 담당합니다. 영문 UI는 예외 없이 대문자 + 자간 확장.</p>
+
+  <div class="type-row">
+    <div class="k">WORDMARK<br>900 · -2px</div>
+    <div><div class="wm" style="font-size:52px">T<span class="a">V</span>A</div>
+      <div style="font-size:11px;color:var(--dim);margin-top:8px">V자를 −9° 기울여 각진 인상을 만든다. Bone(#DCDCC8) 단색 고정.</div></div>
+  </div>
+  <div class="type-row">
+    <div class="k">DISPLAY<br>Pretendard 800<br>28–44px · −1px</div>
+    <div><div style="font-size:30px;font-weight:800;letter-spacing:-1px">지금, 누가 어느 지구에 있는가</div></div>
+  </div>
+  <div class="type-row">
+    <div class="k">SYSTEM LABEL<br>mono 700 · 10px<br>letter-spacing 2.2px</div>
+    <div><div class="mono tva-glow" style="font-size:12px;letter-spacing:2.2px;color:var(--amber)">TIMELINE LOC — TVA ENTITY 221/A</div></div>
+  </div>
+  <div class="type-row">
+    <div class="k">DATA / CODE<br>mono 400 · 11px<br>tabular-nums</div>
+    <div><div class="mono" style="font-size:13px;color:var(--sub);line-height:1.9">
+      0232.467 // 9751.202<br>Q VAR&gt; 223.21.2231.88 &nbsp;·&nbsp; 04.12.1905</div></div>
+  </div>
+  <div class="type-row">
+    <div class="k">BODY (KR)<br>Pretendard 400<br>13px · 1.75</div>
+    <div><div style="font-size:13px;color:var(--sub);line-height:1.75;max-width:640px">
+      세 개의 시간선이 한 점으로 수렴하고 있습니다. 서울지부는 각 지구의 변종을 실시간 추적하며,
+      원적 지구를 이탈해 다른 시간선에서 관측된 대상을 시간선 이탈로 분류합니다.</div></div>
+  </div>
+  <div class="type-row">
+    <div class="k">MICRO<br>mono 400 · 9px<br>letter-spacing 1.2px</div>
+    <div><div class="mono" style="font-size:9px;letter-spacing:1.2px;color:var(--faint)">ID-0003 · LAST OBSERVED 14:27 KST · SIG 41%</div></div>
+  </div>
+</section>
+
+<!-- ===================== 03 MOTIF ===================== -->
+<section>
+  <h2>03 — SIGNATURE MOTIF</h2>
+  <p class="sdesc">세 개의 모티프를 캠페인 전 접점에 반복합니다. 이 셋만 지켜도 어떤 매체에서든 TVA로 읽힙니다.</p>
+  <div class="motif-row">
+
+    <div class="motif">
+      <div class="art"><svg viewBox="0 0 200 200" width="170" height="170" id="tiles"></svg></div>
+      <div class="cap"><b>① 쿼터서클 모자이크</b>
+        <p>정사각 타일 안의 1/4 원호를 4방향으로 회전 배치. TVA 브랜드 그래픽의 원형이며 옥외 래핑 · 굿즈 · 배경 패턴에 사용.</p></div>
+    </div>
+
+    <div class="motif">
+      <div class="art"><svg viewBox="0 0 320 150" width="290" height="136" id="branch"></svg></div>
+      <div class="cap"><b>② 신성한 시간선 (분기 다이어그램)</b>
+        <p>수평 주선(主線)에서 가지가 뻗어나가는 형태. TVA 최고 아이콘. 로딩·구분선·차트·모션 전이에 모두 활용.</p></div>
+    </div>
+
+    <div class="motif">
+      <div class="art" style="background:#0E0704">
+        <div style="width:100%;height:100%;background-image:radial-gradient(#5C3410 .8px,transparent .9px);background-size:5px 5px;opacity:.9;display:grid;place-items:center">
+          <div class="mono tva-glow" style="color:var(--amber);font-size:12px;letter-spacing:2px;border:1px solid var(--amber);padding:8px 14px;background:rgba(18,10,5,.85)">SIGNAL MATCH</div>
+        </div>
+      </div>
+      <div class="cap"><b>③ 도트 메시 + 인광 발광</b>
+        <p>모든 화면 바탕에 4~5px 도트 격자. 텍스트·스트로크에는 앰버 글로우(0 0 8px / 0 0 22px)를 적용해 CRT 인광을 재현.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 COMPONENTS ===================== -->
+<section>
+  <h2>04 — UI COMPONENTS</h2>
+  <p class="sdesc">템패드와 CRT 단말기에서 추출한 컴포넌트 규격입니다. 마이크로사이트 · 키오스크 · 요원증 UI에 그대로 적용됩니다.</p>
+  <div class="comp">
+
+    <div class="demo">
+      <div class="lbl">TITLE STRIP — 패널 헤더</div>
+      <div class="tva-panel">
+        <div class="tva-strip">TIMELINE LOC<span class="r">221/A</span></div>
+        <div style="padding:14px;font-size:12px;color:var(--sub);line-height:1.7;position:relative">
+          채워진 앰버 바 + 어두운 텍스트. 패널의 성격을 선언하는 유일한 고대비 요소.</div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="lbl">MICRO KEYS — 기능 레이블</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+        <span class="tva-key lit">F1</span><span class="tva-key">ON</span><span class="tva-key">LNK</span>
+        <span class="tva-key">STG</span><span class="tva-key">D32</span><span class="tva-key lit">VD2</span>
+        <span class="tva-key">GN2</span><span class="tva-key">MUL</span>
+      </div>
+      <div style="font-size:11px;color:var(--dim);line-height:1.6">의미 없는 기술 약어를 조밀하게 배치해 "작동 중인 장비" 인상을 만든다. 실제 기능이 없어도 무방.</div>
+    </div>
+
+    <div class="demo">
+      <div class="lbl">FILTER CHIPS — 선택 상태</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
+        <span class="tva-chip on">전체 지구</span><span class="tva-chip">어벤져스</span>
+        <span class="tva-chip">판타스틱 4</span><span class="tva-chip alert">둠 수렴점</span>
+      </div>
+      <div style="font-size:11px;color:var(--dim);line-height:1.6">활성 = 앰버 면 반전. 위험 구역만 Burnt 테두리. 라운딩 0.</div>
+    </div>
+
+    <div class="demo">
+      <div class="lbl">DATA LOG — 관측 기록 테이블</div>
+      <div class="tva-panel" style="padding:10px 12px">
+        <div class="mono" style="font-size:10px;line-height:1.95;color:var(--sub);position:relative">
+          <div style="color:var(--amber);letter-spacing:1.4px">EVENT#&nbsp;&nbsp;&nbsp;&nbsp;DATE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TIME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LOCATION</div>
+          46470152=027&nbsp; -08.03.1522&nbsp; 16:20:31&nbsp; EARTH-616<br>
+          46474709=031&nbsp; -03.31.1492&nbsp; 04:06:03&nbsp; EARTH-828<br>
+          46465189=703&nbsp; -04.23.2301&nbsp; 08:39:42&nbsp; EARTH-10005
+        </div>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="lbl">GAUGE — 시간선 붕괴율</div>
+      <div class="mono" style="font-size:9.5px;letter-spacing:1.4px;color:var(--dim);margin-bottom:7px">TEMPORAL DECAY</div>
+      <div style="height:6px;background:#160C05;border:1px solid var(--line2);position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0 auto 0 0;width:38%;background:linear-gradient(90deg,var(--amber),var(--burnt));box-shadow:0 0 12px rgba(255,158,44,.6)"></div>
+      </div>
+      <div class="mono tva-glow" style="font-size:15px;color:var(--amber);margin-top:8px;font-weight:700">38.2%</div>
+    </div>
+
+    <div class="demo">
+      <div class="lbl">DOSSIER — 대상 카드</div>
+      <div class="tva-panel">
+        <div class="tva-strip">VARIANT DOSSIER<span class="r">ID-0003</span></div>
+        <div style="padding:13px;position:relative">
+          <div style="font-size:17px;font-weight:800;letter-spacing:-.5px">스티브 로저스</div>
+          <div class="mono" style="font-size:10px;color:var(--dim);margin-top:4px;letter-spacing:1px">STEVE ROGERS · 223/231/A</div>
+          <div style="display:flex;gap:16px;margin-top:11px">
+            <div><div class="mono" style="font-size:8.5px;color:var(--dim);letter-spacing:1.2px">원적</div>
+                 <div class="mono" style="font-size:11px;color:var(--sub);margin-top:3px">EARTH-616</div></div>
+            <div><div class="mono" style="font-size:8.5px;color:var(--dim);letter-spacing:1.2px">현재</div>
+                 <div class="mono tva-glow" style="font-size:11px;color:var(--amber-hi);margin-top:3px">EARTH-10005</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 05 APPLICATION ===================== -->
+<section>
+  <h2>05 — APPLICATION</h2>
+  <p class="sdesc">매체별 적용 규칙. 옥외는 <b style="color:var(--txt)">브랜드 타일</b> 중심, 디지털은 <b style="color:var(--txt)">인광 UI</b> 중심으로 운용합니다.</p>
+  <table class="spec">
+    <tr><th>접점</th><th>주조</th><th>적용 규칙</th></tr>
+    <tr><td>한남 H240 래핑</td><td>Brick / Rust / Burnt</td>
+        <td>흰 벽 = 현실. 균열 내부에서만 앰버 인광이 새어 나오는 구조. 쿼터서클 모자이크는 계단·출입구 면에 한정.</td></tr>
+    <tr><td>팝업 (청사 로비)</td><td>Ochre / Gold / Cream</td>
+        <td>목재 카운터 + 황동 집기 + 크림 서류. 조명 색온도 2700K 이하. 앰버 CRT 모니터를 실제 집기로 배치.</td></tr>
+    <tr><td>마이크로사이트</td><td>Void / Amber</td>
+        <td>도트 메시 + 스캔라인 + 인광 글로우 필수. 라운딩 0, 그림자 0. 모든 수치에 monospace tabular-nums.</td></tr>
+    <tr><td>요원증 (실물)</td><td>Cream / Brick</td>
+        <td>크림 바탕 + 브릭 인쇄 + 앰버 순번 각인. 기요셰 보안 패턴과 펀치홀 코너.</td></tr>
+    <tr><td>가로변쉘터 · LED</td><td>지구별 컬러</td>
+        <td>616=Amber / 828=Gold / 10005=Rust / DOOM=Brick. 진영 색으로 구간을 나누고 균열 그래픽으로 잠식.</td></tr>
+    <tr><td>제안서 (PPTX)</td><td>Void / Amber</td>
+        <td>WE-AR 구조 시스템(헤더 밴드·페이지 인디케이터) 유지 + 컨셉·실행안 챕터의 액센트를 Amber로 통일.</td></tr>
+  </table>
+</section>
+
+</div>
+
+<footer>
+  <b>WE-AR PRODUCTION TECHNOLOGY</b> — TVA DESIGN SYSTEM v1.0<br>
+  팔레트는 첨부 레퍼런스 4종(브랜드 모자이크 · 템패드 · CRT 단말기 · 시간선 모니터)에서 픽셀 샘플링 후 화면 출력용으로 정규화한 값입니다.<br>
+  본 가이드는 〈어벤져스: 둠스데이〉 캠페인 제안을 위한 내부 문서이며, 실제 적용 시 마블 스튜디오의 브랜드 가이드 및 IP 승인이 우선합니다.
+</footer>
+
+<script>
+/* ---- ① quarter-circle mosaic ---- */
+(function(){
+  const svg = document.getElementById('tiles');
+  const NS = "http://www.w3.org/2000/svg";
+  const cols = ["#C1571F","#823C00","#78460A","#6E1E0A","#46140A","#D4B25C"];
+  const S = 50, seed = [0,3,1,2, 2,1,3,0, 1,0,2,3, 3,2,0,1];
+  const cIdx = [1,3,0,2, 4,0,2,1, 0,2,4,3, 2,1,3,0];
+  let k = 0;
+  for(let r=0;r<4;r++) for(let c=0;c<4;c++){
+    const x=c*S, y=r*S, rot=seed[k]*90, col=cols[cIdx[k]], bg=cols[(cIdx[k]+3)%cols.length];
+    const g = document.createElementNS(NS,"g");
+    g.setAttribute("transform",`translate(${x+S/2},${y+S/2}) rotate(${rot}) translate(${-S/2},${-S/2})`);
+    const rect = document.createElementNS(NS,"rect");
+    rect.setAttribute("width",S); rect.setAttribute("height",S); rect.setAttribute("fill",bg);
+    g.appendChild(rect);
+    const p = document.createElementNS(NS,"path");
+    p.setAttribute("d",`M0,0 L${S},0 A${S},${S} 0 0 1 0,${S} Z`);
+    p.setAttribute("fill",col);
+    g.appendChild(p);
+    svg.appendChild(g); k++;
+  }
+  // wordmark plate
+  const t = document.createElementNS(NS,"text");
+  t.setAttribute("x",100); t.setAttribute("y",112); t.setAttribute("text-anchor","middle");
+  t.setAttribute("fill","#DCDCC8");
+  t.setAttribute("style","font-family:var(--sans);font-size:44px;font-weight:900;letter-spacing:-3px");
+  t.textContent = "TVA";
+  svg.appendChild(t);
+})();
+
+/* ---- ② sacred timeline branch ---- */
+(function(){
+  const svg = document.getElementById('branch');
+  const NS = "http://www.w3.org/2000/svg";
+  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  // main trunk
+  svg.appendChild(mk("path",{d:"M6,75 C70,60 130,90 200,72 C250,60 290,78 314,72",
+    stroke:"#FFEDAC","stroke-width":"2",fill:"none",
+    style:"filter:drop-shadow(0 0 5px #FF9E2C)"}));
+  // branches
+  const br = [
+    [58,69,-40,-32],[92,79,34,30],[128,86,-46,-30],[150,80,30,34],
+    [186,74,-38,-28],[214,68,26,32],[246,66,-30,-26],[276,72,24,28],
+    [72,73,-20,26],[168,78,22,-30],[232,67,-18,26]
+  ];
+  br.forEach(([x,y,dx,dy])=>{
+    svg.appendChild(mk("path",{d:`M${x},${y} q${dx*.35},${dy*.45} ${dx},${dy}`,
+      stroke:"#FF9E2C","stroke-width":"1.1",fill:"none",opacity:".82"}));
+    svg.appendChild(mk("circle",{cx:x+dx,cy:y+dy,r:"1.6",fill:"#FFEDAC"}));
+  });
+  // pruned branch (red)
+  svg.appendChild(mk("path",{d:"M262,66 q10,-16 26,-30",stroke:"#C1571F","stroke-width":"1.4",
+    fill:"none","stroke-dasharray":"3 3"}));
+})();
+</script>

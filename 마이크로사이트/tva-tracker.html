@@ -1,0 +1,1213 @@
+<meta charset="utf-8">
+<title>TVA 서울지부 — 시간선 감시 콘솔</title>
+<style>
+/* =========================================================
+   TVA DESIGN SYSTEM v1.0  ·  시간선 감시 콘솔 + 변종 추적
+   ========================================================= */
+:root{
+  --void:#070402; --screen:#120A05; --panel:#1C1009; --panel2:#241509;
+  --line:#3A2413; --line2:#55351C;
+  --amber:#FF9E2C; --amber-hi:#FFEDAC; --amber-dim:#A85F14; --amber-ghost:#5C3410;
+  --burnt:#C1571F; --orange:#823C00; --ochre:#78460A; --gold:#D4B25C;
+  --rust:#6E1E0A; --brick:#46140A; --bone:#DCDCC8; --cream:#EFE3CC;
+  --txt:#F2E4CC; --sub:#B99A6E; --dim:#8A6A44; --faint:#5C4326;
+  --u616:#FF9E2C; --u828:#D4B25C; --u10005:#C0451C; --udoom:#8C1F0A;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);color:var(--txt);font-family:var(--sans);
+     -webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:96;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.30) 0 1px,transparent 1px 3px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:95;
+  background:radial-gradient(ellipse at 50% 38%,transparent 40%,rgba(0,0,0,.62) 100%)}
+.mono{font-family:var(--mono)}
+.glow{text-shadow:0 0 8px rgba(255,158,44,.55),0 0 22px rgba(255,158,44,.20)}
+
+/* ---------- primitives ---------- */
+.mesh{position:relative}
+.mesh::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(var(--amber-ghost) .8px,transparent .9px);
+  background-size:5px 5px;opacity:.15}
+.mesh>*{position:relative;z-index:1}
+.strip{background:var(--amber);color:#180B02;font-family:var(--mono);font-size:10px;
+  letter-spacing:2.2px;padding:5px 13px;font-weight:700;display:flex;align-items:center;gap:9px}
+.strip.g{background:var(--gold)} .strip.b{background:var(--burnt);color:#1A0904}
+.strip .r{margin-left:auto;font-weight:400;opacity:.72;letter-spacing:1.2px}
+.key{display:inline-grid;place-items:center;min-width:32px;padding:3px 6px;border:1px solid var(--line2);
+  font-family:var(--mono);font-size:8.5px;letter-spacing:1px;color:var(--amber-dim);background:#160C05}
+.key.lit{background:var(--amber);color:#180B02;border-color:var(--amber);font-weight:700}
+.wm{display:inline-flex;align-items:baseline;font-family:var(--sans);font-weight:900;
+  letter-spacing:-2px;color:var(--bone);line-height:1}
+.wm .v{display:inline-block;transform:skewX(-9deg)}
+.btn{font-family:var(--mono);font-size:10px;letter-spacing:1.6px;padding:8px 16px;border:1px solid var(--amber);
+  background:transparent;color:var(--amber);cursor:pointer;transition:.15s;font-weight:600}
+.btn:hover{background:var(--amber);color:#180B02}
+.btn.solid{background:var(--amber);color:#180B02}
+.btn.solid:hover{background:var(--amber-hi);border-color:var(--amber-hi)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---------- menubar / header ---------- */
+.menubar{display:flex;gap:24px;padding:6px 26px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--amber-dim);background:#0B0603}
+.menubar span:first-child{color:var(--amber)}
+.menubar .rt{margin-left:auto;color:var(--faint);letter-spacing:1.2px;cursor:pointer}
+header{position:sticky;top:0;z-index:60;background:rgba(7,4,2,.96);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.hbar{max-width:1500px;margin:0 auto;padding:13px 26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.seal{width:38px;height:38px;flex:0 0 38px;border:1.5px solid var(--amber);border-radius:50%;
+  display:grid;place-items:center;position:relative;cursor:pointer}
+.seal::before{content:"";position:absolute;inset:4px;border:1px solid var(--ochre);border-radius:50%}
+.bt{font-family:var(--mono);font-size:12px;letter-spacing:2.4px;color:var(--amber);font-weight:600}
+.bs{font-size:10px;color:var(--dim);letter-spacing:1.6px;margin-top:3px;font-family:var(--mono)}
+.hspace{flex:1 1 auto}
+.hstat{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.stat{text-align:right}
+.stat .k{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;color:var(--dim);cursor:default}
+.stat .v{font-family:var(--mono);font-size:17px;font-weight:700;color:var(--txt);margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .v.am{color:var(--amber)} .stat .v.bn{color:var(--burnt)} .stat .v.gd{color:var(--gold)}
+.gauge{width:132px}
+.gtrack{height:6px;background:#160C05;border:1px solid var(--line2);position:relative;overflow:hidden;margin-top:6px}
+.gfill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--amber),var(--burnt));
+  box-shadow:0 0 12px rgba(255,158,44,.65);transition:width .6s}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1500px;margin:0 auto;padding:20px 26px 70px}
+.card{border:1px solid var(--line2);background:var(--panel)}
+.card+.card{margin-top:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:18px;align-items:start}
+.lead .body{padding:16px 20px}
+.lead h1{margin:0 0 8px;font-size:21px;font-weight:800;letter-spacing:-.7px}
+.lead p{margin:0;font-size:13px;line-height:1.75;color:var(--sub)}
+
+/* ---------- agent status bar ---------- */
+.agentbar{display:grid;grid-template-columns:auto 1fr;gap:0}
+.idcard{width:250px;padding:14px 16px;border-right:1px solid var(--line);position:relative;overflow:hidden}
+.idcard .cls{font-family:var(--mono);font-size:8px;letter-spacing:1.6px;color:var(--dim)}
+.idcard .no{font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:1px;margin-top:5px}
+.idcard .gr{font-family:var(--mono);font-size:9.5px;letter-spacing:1.6px;margin-top:8px;font-weight:700}
+.idcard .fc{font-size:12px;font-weight:700;margin-top:3px}
+.idcard .gu{position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;filter:blur(38px);opacity:.28}
+/* grade skins */
+.idcard[data-g="0"]{background:#160C05;border-left:2px solid var(--line2)}
+.idcard[data-g="1"]{background:#1C1009;border-left:2px solid var(--amber)}
+.idcard[data-g="2"]{background:#221407;border-left:2px solid var(--gold)}
+.idcard[data-g="3"]{background:linear-gradient(135deg,#EFE3CC,#DCDCC8);border-left:2px solid var(--brick);color:#1C1009}
+.idcard[data-g="3"] .cls,.idcard[data-g="3"] .gr{color:#6E1E0A}
+.idcard[data-g="3"] .no{color:#1C1009}
+
+.agentstats{display:grid;grid-template-columns:repeat(4,1fr)}
+.as{padding:13px 16px;border-right:1px solid var(--line)}
+.as:last-child{border-right:0}
+.as .k{font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;color:var(--dim)}
+.as .v{font-family:var(--mono);font-size:19px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.as .s{font-size:10px;color:var(--dim);margin-top:4px;line-height:1.4}
+
+/* ---------- factions ---------- */
+.fac{display:grid;grid-template-columns:repeat(3,1fr)}
+.fc{padding:14px 16px;border-right:1px solid var(--line)}
+.fc:last-child{border-right:0}
+.fc.me{background:#221407}
+.fc .top{display:flex;align-items:baseline;gap:8px}
+.fc .nm{font-size:14px;font-weight:800;letter-spacing:-.3px}
+.fc .cd{font-family:var(--mono);font-size:8.5px;letter-spacing:1.4px;color:var(--dim)}
+.fc .rk{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:1.2px;color:var(--dim)}
+.fc .pct{font-family:var(--mono);font-size:20px;font-weight:700;margin-top:7px;font-variant-numeric:tabular-nums}
+.fc .tr{height:5px;background:#160C05;border:1px solid var(--line2);position:relative;overflow:hidden;margin-top:7px}
+.fc .fl{position:absolute;inset:0 auto 0 0;transition:width .8s}
+.fc .mine{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:7px;letter-spacing:.6px}
+
+/* ---------- map ---------- */
+#map{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 50%,#150C06 0%,#090502 74%)}
+.uni-code{font-family:var(--mono);font-size:9.5px;letter-spacing:1.8px}
+.uni-name{font-family:var(--sans);font-size:13px;font-weight:800;fill:var(--txt)}
+.uni-cnt{font-family:var(--mono);font-size:9px;letter-spacing:1.2px}
+.hero-dot{cursor:pointer;transition:r .18s}
+.hero-dot:hover{r:7.5}
+.sig{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:7px;padding:11px 14px;border-top:1px solid var(--line);background:#0D0704}
+.lg{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:1px;
+  color:var(--dim);border:1px solid var(--line);padding:4px 8px}
+.lg i{width:7px;height:7px;border-radius:50%;display:block}
+.keyrow{display:flex;flex-wrap:wrap;gap:5px;padding:9px 14px;border-top:1px solid var(--line);background:#0B0603}
+
+/* ---------- field / fragments ---------- */
+.fieldbox{padding:14px 16px}
+.fieldbox .desc{font-size:11.5px;color:var(--dim);line-height:1.65;margin-bottom:11px}
+.codein{display:flex;gap:8px;flex-wrap:wrap}
+.codein input{flex:1;min-width:150px;background:#160C05;border:1px solid var(--line2);outline:0;color:var(--amber);
+  font-family:var(--mono);font-size:12px;letter-spacing:2px;padding:8px 11px;text-transform:uppercase}
+.codein input::placeholder{color:var(--faint);letter-spacing:1.2px}
+.codes{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.cd{font-family:var(--mono);font-size:8.5px;letter-spacing:1px;padding:4px 8px;border:1px solid var(--line);color:var(--faint)}
+.cd.got{border-color:var(--gold);color:var(--gold)}
+.frag{display:flex;gap:6px;margin-top:11px;align-items:center;flex-wrap:wrap}
+.fg{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line2);
+  font-family:var(--mono);font-size:9px;color:var(--faint)}
+.fg.got{border-color:var(--amber);color:var(--amber);background:#241509;box-shadow:0 0 10px rgba(255,158,44,.25)}
+
+/* ---------- filters / roster / dossier ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line);background:#0D0704}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:1.1px;padding:5px 10px;border:1px solid var(--line2);
+  background:transparent;color:var(--sub);cursor:pointer;transition:.14s}
+.chip:hover{border-color:var(--amber-dim);color:var(--txt)}
+.chip.on{background:var(--amber);border-color:var(--amber);color:#180B02;font-weight:700}
+.chip.warn.on{background:var(--burnt);border-color:var(--burnt);color:#1A0904}
+.srch{margin-left:auto;display:flex;align-items:center;gap:7px;border:1px solid var(--line2);padding:4px 9px;background:#160C05}
+.srch input{background:transparent;border:0;outline:0;color:var(--amber);font-family:var(--mono);font-size:10.5px;width:112px}
+.srch input::placeholder{color:var(--faint)}
+.roster{max-height:400px;overflow-y:auto}
+.roster::-webkit-scrollbar,.log::-webkit-scrollbar{width:9px}
+.roster::-webkit-scrollbar-track,.log::-webkit-scrollbar-track{background:#0D0704}
+.roster::-webkit-scrollbar-thumb,.log::-webkit-scrollbar-thumb{background:#3A2413}
+.row{display:grid;grid-template-columns:30px 1fr auto;gap:11px;align-items:center;
+  padding:11px 14px;border-bottom:1px solid #1E120A;cursor:pointer;transition:.13s}
+.row:hover{background:#20130A}
+.row.sel{background:#26160B;box-shadow:inset 3px 0 0 var(--amber)}
+.av{width:30px;height:30px;display:grid;place-items:center;font-family:var(--mono);font-size:9px;
+  font-weight:700;color:#180B02;border:1px solid rgba(0,0,0,.35)}
+.nm{font-size:13.5px;font-weight:700;letter-spacing:-.3px}
+.mt{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:4px;letter-spacing:.6px}
+.mt b{color:var(--amber-hi);font-weight:600}
+.st{font-family:var(--mono);font-size:8.5px;letter-spacing:1.1px;padding:4px 8px;border:1px solid;white-space:nowrap}
+.dhero{padding:16px 18px 14px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.dhero .glowbox{position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;filter:blur(48px);opacity:.28}
+.dname{font-size:22px;font-weight:800;letter-spacing:-.8px;position:relative}
+.dalias{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:5px;letter-spacing:1.2px;position:relative}
+.dgrid{display:grid;grid-template-columns:1fr 1fr}
+.dg{padding:12px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dg:nth-child(2n){border-right:0}
+.dg .k{font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;color:var(--dim)}
+.dg .v{font-size:12.5px;font-weight:700;margin-top:5px;font-family:var(--mono);letter-spacing:.4px}
+.dnote{padding:14px 18px;font-size:12.5px;line-height:1.78;color:var(--sub)}
+.dbar{padding:0 18px 15px}
+.dbar .k{font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;color:var(--dim);margin-bottom:7px}
+.btrack{height:5px;background:#160C05;border:1px solid var(--line2);position:relative;overflow:hidden}
+.bfill{position:absolute;inset:0 auto 0 0;transition:width .5s}
+.empty{padding:46px 18px;text-align:center;color:var(--faint);font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px}
+
+/* ---------- log ---------- */
+.log{max-height:176px;overflow-y:auto;font-family:var(--mono);font-size:10.5px}
+.lr{display:grid;grid-template-columns:86px 66px 1fr;gap:10px;padding:6px 14px;border-bottom:1px solid #17100A;line-height:1.5}
+.lr .ev{color:var(--faint)} .lr .ts{color:var(--amber-dim)} .lr .bd{color:var(--sub)}
+.lr .bd b{color:var(--amber-hi);font-weight:600}
+.lr.me .bd{color:var(--amber)} .lr.miss .bd{color:var(--burnt)}
+.loghead{display:grid;grid-template-columns:86px 66px 1fr;gap:10px;padding:6px 14px;
+  border-bottom:1px solid var(--line2);font-family:var(--mono);font-size:9px;letter-spacing:1.4px;color:var(--amber)}
+@keyframes fin{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.lr.new{animation:fin .35s ease-out}
+
+/* ---------- modal ---------- */
+.ov{position:fixed;inset:0;z-index:200;background:rgba(4,2,1,.94);backdrop-filter:blur(6px);
+  display:grid;place-items:center;padding:24px}
+.ov.hide{display:none}
+.mod{width:100%;max-width:620px;border:1px solid var(--line2);background:var(--panel);position:relative}
+.mod .body{padding:22px 26px 24px}
+.mod h2{margin:0 0 10px;font-size:23px;font-weight:800;letter-spacing:-.8px}
+.mod p{margin:0 0 18px;font-size:13px;line-height:1.8;color:var(--sub)}
+.q{margin-bottom:16px}
+.q .qt{font-size:14px;font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:7px}
+.opt{text-align:left;font-family:var(--sans);font-size:12.5px;padding:11px 14px;border:1px solid var(--line2);
+  background:#160C05;color:var(--sub);cursor:pointer;transition:.14s;line-height:1.5}
+.opt:hover{border-color:var(--amber-dim);color:var(--txt)}
+.opt.on{border-color:var(--amber);background:#241509;color:var(--amber-hi)}
+.mod .foot{display:flex;gap:10px;align-items:center;padding:14px 26px;border-top:1px solid var(--line);background:#0D0704}
+.mod .foot .sp{flex:1;font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.8px}
+
+/* ---------- toast ---------- */
+#toasts{position:fixed;right:20px;bottom:20px;z-index:210;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.toast{border:1px solid var(--amber);background:#1C1009;padding:10px 15px;min-width:230px;
+  box-shadow:0 0 26px rgba(255,158,44,.18);animation:tin .3s ease-out}
+.toast.gold{border-color:var(--gold)} .toast.warn{border-color:var(--burnt)}
+.toast .t{font-family:var(--mono);font-size:9px;letter-spacing:1.6px;color:var(--amber)}
+.toast.gold .t{color:var(--gold)} .toast.warn .t{color:var(--burnt)}
+.toast .m{font-size:12.5px;margin-top:5px;line-height:1.5}
+@keyframes tin{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+
+/* ---------- demo control ---------- */
+.demo{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:#0B0603}
+.demo .lb{font-family:var(--mono);font-size:8.5px;letter-spacing:1.6px;color:var(--burnt);margin-right:4px}
+.dbtn{font-family:var(--mono);font-size:9px;letter-spacing:1px;padding:5px 9px;border:1px solid var(--line2);
+  background:transparent;color:var(--dim);cursor:pointer}
+.dbtn:hover{border-color:var(--burnt);color:var(--burnt)}
+
+footer{max-width:1500px;margin:0 auto;padding:20px 26px 40px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;color:var(--faint);line-height:2;letter-spacing:.3px}
+footer b{color:var(--dim);font-weight:600}
+
+@media(max-width:1080px){
+  .grid{grid-template-columns:1fr} .agentbar{grid-template-columns:1fr}
+  .idcard{width:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .agentstats{grid-template-columns:repeat(2,1fr)}
+  .as:nth-child(2){border-right:0} .as{border-bottom:1px solid var(--line)}
+}
+@media(max-width:640px){
+  .wrap{padding:14px 13px 60px} .hbar{padding:11px 13px;gap:13px} .menubar{padding:6px 13px;gap:15px}
+  .fac{grid-template-columns:1fr} .fc{border-right:0;border-bottom:1px solid var(--line)}
+  .srch{margin-left:0;width:100%} .srch input{width:100%} .stat .v{font-size:15px}
+}
+</style>
+
+<!-- ================= ONBOARDING ================= -->
+<div class="ov hide" id="onb">
+  <div class="mod mesh">
+    <div class="strip">CONSCRIPTION NOTICE — 소집 명령<span class="r">TVA / SEOUL</span></div>
+    <div class="body" id="onb-body"></div>
+    <div class="foot">
+      <span class="sp" id="onb-step">STEP 1 / 3</span>
+      <button class="btn" id="onb-next" disabled>NEXT ▸</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<header>
+  <div class="hbar">
+    <div class="brand">
+      <div class="seal" id="seal" title="TVA"><span class="wm" style="font-size:14px;letter-spacing:-1px">T<span class="v">V</span>A</span></div>
+      <div>
+        <div class="bt">TIME VARIANCE AUTHORITY</div>
+        <div class="bs">서울지부 · 시간선 감시 콘솔 v2.6</div>
+      </div>
+    </div>
+    <div class="hspace"></div>
+    <div class="hstat">
+      <div class="stat"><div class="k">관측 대상</div><div class="v" id="s-total">00</div></div>
+      <div class="stat"><div class="k">시간선 이탈</div><div class="v bn" id="s-moved">00</div></div>
+      <div class="stat"><div class="k">내 기여도</div><div class="v gd" id="s-mine">0</div></div>
+      <div class="stat"><div class="k">수렴까지</div><div class="v am glow" id="s-cd">--</div></div>
+      <div class="stat gauge">
+        <div class="k" id="decay-label" style="cursor:pointer">TEMPORAL DECAY</div>
+        <div class="v am glow" id="s-decay" style="font-size:15px">0.0%</div>
+        <div class="gtrack"><div class="gfill" id="s-gauge" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="menubar">
+    <span>FILE</span><span>EDIT</span><span>VIEW</span><span>MODE</span><span>FUNC</span><span>HELP</span>
+    <span class="rt" id="sysclock">0232.467 // 9751.202</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- BRIEFING -->
+  <div class="card lead mesh">
+    <div class="strip">BRIEFING — 서울지부 상황 보고<span class="r" id="clr">CLEARANCE: PUBLIC</span></div>
+    <div class="body">
+      <h1>붕괴는 막을 수 없습니다. 기록만이 남습니다.</h1>
+      <p>둠이 EARTH-828에 나타났다 라트베리아로 돌아갔습니다. 판타스틱 4는 원적을 떠나 616에 있습니다. 서울지부는 각 지구의 변종을 추적하며, 요원의 <b style="color:var(--amber-hi)">관측 보고</b>로
+         시간선 안정도를 유지합니다. 수렴을 지연시킬 수는 없습니다 — 다만 <b style="color:var(--amber-hi)">저항 기록</b>에 이름이 남을 뿐입니다.</p>
+    </div>
+  </div>
+
+  <!-- AGENT STATUS -->
+  <div class="card mesh">
+    <div class="strip g">AGENT STATUS — 요원 현황<span class="r" id="agent-clr">—</span></div>
+    <div class="agentbar">
+      <div class="idcard" id="idcard" data-g="0">
+        <div class="gu" id="idglow"></div>
+        <div class="cls">TVA FIELD AGENT · SEOUL</div>
+        <div class="no" id="ag-no">No. —</div>
+        <div class="gr" id="ag-grade">—</div>
+        <div class="fc" id="ag-fac">—</div>
+      </div>
+      <div class="agentstats">
+        <div class="as"><div class="k">누적 관측 / OBSERVED</div><div class="v" id="ag-obs">0</div>
+          <div class="s" id="ag-obs-s">신호를 클릭해 보고하십시오</div></div>
+        <div class="as"><div class="k">기여도 / CONTRIBUTION</div><div class="v" style="color:var(--gold)" id="ag-pts">0</div>
+          <div class="s" id="ag-pts-s">다음 등급까지 —</div></div>
+        <div class="as"><div class="k">연속 접속 / STREAK</div><div class="v" style="color:var(--amber)" id="ag-str">0</div>
+          <div class="s" id="ag-str-s">끊기면 등급이 하락합니다</div></div>
+        <div class="as"><div class="k">현장 관측 / FIELD</div><div class="v" style="color:var(--burnt)" id="ag-fld">0 / 7</div>
+          <div class="s">옥외 매체 QR — 5배 가산</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACTIONS -->
+  <div class="card mesh">
+    <div class="strip">FACTION STANDINGS — 진영별 시간선 안정도<span class="r" id="fac-ts">주간 정산 D-3</span></div>
+    <div class="fac" id="fac"></div>
+  </div>
+
+  <div class="grid" style="margin-top:18px">
+    <!-- LEFT -->
+    <div>
+      <div class="card mesh">
+        <div class="strip">MULTIVERSE MAP — 실시간 좌표 · 변종 추적<span class="r" id="map-ts">--:--:--</span></div>
+        <svg id="map" viewBox="0 0 880 560" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="legend" id="legend"></div>
+        <div class="keyrow" id="keyrow"></div>
+        <div class="demo">
+          <span class="lb">DEMO CONTROL</span>
+          <button class="dbtn" id="d-day">▸ 다음 날 (스트릭 +1)</button>
+          <button class="dbtn" id="d-skip">▸ 하루 결석 (스트릭 소실)</button>
+          <button class="dbtn" id="d-sig">▸ 신호 즉시 출현</button>
+          <button class="dbtn" id="d-reset">▸ 요원 기록 초기화</button>
+        </div>
+      </div>
+
+      <div class="card mesh">
+        <div class="strip b">FIELD OBSERVATION — 현장 관측 코드<span class="r">×5 SCORE</span></div>
+        <div class="fieldbox">
+          <div class="desc">이태원 · 한남 옥외 매체의 QR을 스캔하면 발급되는 코드입니다. 현장 관측은 일반 관측의 5배로 산정되며,
+            7개 지점을 모두 채우면 <b style="color:var(--gold)">완전 관측</b> 보너스가 부여됩니다.</div>
+          <div class="codein">
+            <input id="code-in" placeholder="예: H240-01" maxlength="12">
+            <button class="btn solid" id="code-go">보고</button>
+          </div>
+          <div class="codes" id="codes"></div>
+        </div>
+      </div>
+
+      <div class="card mesh">
+        <div class="strip">ACTIVITY LOG — 관측 기록<span class="r">AUTO-FEED</span></div>
+        <div class="loghead"><span>EVENT#</span><span>TIME</span><span>OBSERVATION</span></div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <div class="card mesh">
+        <div class="strip">ENCRYPTED FRAGMENT — 좌표 조각<span class="r" id="frag-n">0 / 4</span></div>
+        <div class="fieldbox">
+          <div class="desc">콘솔과 옥외 매체 곳곳에 좌표 조각이 숨겨져 있습니다. 4개를 모두 찾으면 해독이 완료되며,
+            <b style="color:var(--amber-hi)">소속 진영 전체</b>에 보너스가 적용됩니다.</div>
+          <div class="frag" id="frag"></div>
+        </div>
+      </div>
+
+      <div class="card mesh">
+        <div class="strip">VARIANT ROSTER — 관측 명단<span class="r" id="r-count">00 / 00</span></div>
+        <div class="filters" id="filters"></div>
+        <div class="roster" id="roster"></div>
+      </div>
+
+      <div class="card mesh">
+        <div class="strip">VARIANT DOSSIER — 대상 상세<span class="r" id="d-id">—</span></div>
+        <div id="detail"><div class="empty">SELECT A VARIANT</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <b>WE-AR PRODUCTION TECHNOLOGY</b> — 〈어벤져스: 둠스데이〉 통합 캠페인 제안용 인터랙티브 프로토타입 · TVA Design System v1.0<br>
+  본 페이지는 제안 설명을 위한 데모이며 마블 스튜디오 · 월트디즈니컴퍼니의 공식 서비스가 아닙니다. 실제 구축 시 IP 승인과 저작권 검토가 선행되어야 합니다.<br>
+  신호 출현 주기는 시연을 위해 가속되어 있습니다 (실 운영 시 1일 3~5회). 진영 점수 · 좌표 · 관측 기록은 연출을 위한 가상 데이터입니다.<br>
+  레퍼런스 구조: spideytracker.net · <b>개봉 2026.12.18</b>
+</footer>
+
+<script>
+/* ============================ CONST ============================ */
+const RELEASE = new Date("2026-12-18T00:00:00+09:00");
+const CAMPAIGN_START = new Date("2026-08-04T00:00:00+09:00");
+
+const UNIVERSES = {
+  "616":   {id:"616",  code:"EARTH-616",   name:"어벤져스",   hex:"#FF9E2C", x:205, y:158, r:90,
+            desc:"현 MCU 주 시간선. 신성한 시간선(Sacred Timeline)의 기준축."},
+  "828":   {id:"828",  code:"EARTH-828",   name:"판타스틱 4", hex:"#D4B25C", x:668, y:158, r:84,
+            desc:"레트로퓨처 분기. 우주 탐사 문명이 독자 발전한 시간선."},
+  "10005": {id:"10005",code:"EARTH-10005", name:"엑스맨",     hex:"#C0451C", x:205, y:425, r:86,
+            desc:"돌연변이 분기. 폭스 유니버스 계열의 독립 시간선."},
+  "DOOM":  {id:"DOOM", code:"LATVERIA",     name:"라트베리아", hex:"#8C1F0A", x:668, y:425, r:74,
+            desc:"둠의 본거지이자 현재 좌표. 세 시간선을 하나로 접합하는 작업이 이 지점에서 진행되는 것으로 판단된다."}
+};
+const FACTIONS = ["616","828","10005"];
+
+const STATUS = {
+  stable:  {label:"안정",       en:"STABLE",  color:"#D4B25C"},
+  tracked: {label:"관측 중",    en:"TRACKED", color:"#FF9E2C"},
+  crossed: {label:"원적 이탈",  en:"CROSSED", color:"#FFEDAC"},
+  lost:    {label:"신호 소실",  en:"LOST",    color:"#8A6A44"},
+  hostile: {label:"적대 개체",  en:"HOSTILE", color:"#C1571F"}
+};
+
+/* 관측 신뢰도 — 공개 영상으로 확인된 것과 추정을 구분한다 */
+const CONF = {
+  confirmed: {label:"확인", en:"CONFIRMED", color:"#FFEDAC", mark:"◆"},
+  inferred:  {label:"추정", en:"INFERRED",  color:"#A85F14", mark:"◇"},
+  unknown:   {label:"미확인", en:"UNKNOWN", color:"#8A6A44", mark:"○"}
+};
+
+/* origin = 원적 지구 / at = 현재 관측 지구 / conf = 관측 신뢰도 / src = 관측 근거
+   ▸ 판타스틱 4 전원의 EARTH-828 → EARTH-616 이동은 〈썬더볼츠*〉 쿠키 영상에서 확인된 사항 */
+const HEROES = [
+  /* ---- EARTH-616 원적 ---- */
+  {n:"토르",a:"THOR ODINSON",actor:"크리스 헴스워스",origin:"616",at:"616",s:"stable",sig:92,
+   conf:"inferred", src:"〈둠스데이〉 예고편 — 토르 테마",
+   note:"아스가르드 잔존 세력을 규합 중. 예고편에서 등장이 확인되었으나 정확한 좌표는 특정되지 않음."},
+  {n:"샘 윌슨",a:"CAPTAIN AMERICA",actor:"안소니 마키",origin:"616",at:"616",s:"tracked",sig:88,
+   conf:"inferred", src:"〈둠스데이〉 예고편 — 샘 윌슨 테마",
+   note:"뉴 어벤져스 소집 신호를 발신. 지구 간 통신 채널을 개설하려는 시도가 관측됨."},
+  {n:"스티브 로저스",a:"STEVE ROGERS",actor:"크리스 에반스",origin:"616",at:"616",s:"tracked",sig:71,
+   conf:"inferred", src:"〈둠스데이〉 예고편 — 스티브 로저스 테마",
+   note:"예고편 테마로 등장이 공개되었으나, 어떤 시점·어떤 형태로 합류하는지는 미공개."},
+  {n:"스콧 랭",a:"ANT-MAN",actor:"폴 러드",origin:"616",at:"616",s:"tracked",sig:74,
+   conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
+   note:"양자 영역 경유 이동 이력 보유. 시간선 간 이동에 대한 내성이 있는 것으로 분류."},
+  {n:"슈리",a:"SHURI",actor:"레티티아 라이트",origin:"616",at:"616",s:"stable",sig:90,
+   conf:"inferred", src:"〈둠스데이〉 예고편 — 와칸다 테마",
+   note:"와칸다 방어 체계를 시간선 간섭 대응용으로 개조 중. 좌표 안정."},
+  {n:"버키 반스",a:"WINTER SOLDIER",actor:"세바스찬 스탠",origin:"616",at:"616",s:"tracked",sig:76,
+   conf:"inferred", src:"〈둠스데이〉 예고편 — 뉴 어벤져스 테마",
+   note:"뉴 어벤져스 소속으로 재편. 이동 경로가 불규칙해 상시 추적 대상."},
+
+  /* ---- EARTH-828 원적 · 전원 616으로 이동 확인 ---- */
+  {n:"리드 리처즈",a:"MISTER FANTASTIC",actor:"페드로 파스칼",origin:"828",at:"616",s:"crossed",sig:95,
+   conf:"confirmed", src:"〈썬더볼츠*〉 쿠키 영상 — 616 진입 확인",
+   note:"원적 이탈 확인. 828 지구를 떠나 616 시간선으로 진입. 다중우주 항행 수단을 독자 확보한 것으로 판단된다."},
+  {n:"수 스톰",a:"INVISIBLE WOMAN",actor:"바네사 커비",origin:"828",at:"616",s:"crossed",sig:93,
+   conf:"confirmed", src:"〈썬더볼츠*〉 쿠키 영상 — 616 진입 확인",
+   note:"원적 이탈 확인. 개별 이탈이 아닌 팀 단위의 계획된 항행으로 분류한다."},
+  {n:"자니 스톰",a:"HUMAN TORCH",actor:"조셉 퀸",origin:"828",at:"616",s:"crossed",sig:91,
+   conf:"confirmed", src:"〈썬더볼츠*〉 쿠키 영상 — 616 진입 확인",
+   note:"원적 이탈 확인. 열 신호가 과도해 616 진입 직후 좌표가 즉시 특정되었다."},
+  {n:"벤 그림",a:"THE THING",actor:"에본 모스바크락",origin:"828",at:"616",s:"crossed",sig:90,
+   conf:"confirmed", src:"〈썬더볼츠*〉 쿠키 영상 — 616 진입 확인",
+   note:"원적 이탈 확인. 판타스틱 4 전원이 616으로 넘어왔다. 828 지구에 잔류 인원은 없다."},
+
+  /* ---- EARTH-10005 원적 ---- */
+  {n:"찰스 자비에",a:"PROFESSOR X",actor:"패트릭 스튜어트",origin:"10005",at:"10005",s:"tracked",sig:86,
+   conf:"inferred", src:"〈둠스데이〉 예고편 — 프로페서 X · 매그니토 테마",
+   note:"세 시간선 전역에서 정신 감응 신호가 동시 검출. 단일 좌표로 특정되지 않는 특이 개체."},
+  {n:"매그니토",a:"MAGNETO",actor:"이안 맥켈런",origin:"10005",at:"10005",s:"tracked",sig:79,
+   conf:"inferred", src:"〈둠스데이〉 예고편 — 프로페서 X · 매그니토 테마",
+   note:"자기장 교란으로 인근 관측 장비가 반복 오작동. 관측 신뢰도 하락 구간 존재."},
+  {n:"미스틱",a:"MYSTIQUE",actor:"레베카 로메인",origin:"10005",at:"10005",s:"tracked",sig:34,
+   conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
+   note:"형태 변경 능력으로 신원 식별 실패. 원적 지구 내 위치 추정만 가능."},
+  {n:"나이트크롤러",a:"NIGHTCRAWLER",actor:"알란 커밍",origin:"10005",at:"10005",s:"tracked",sig:48,
+   conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
+   note:"순간이동 특성상 좌표가 초 단위로 갱신. 관측 기록이 단속적으로 남음."},
+  {n:"사이클롭스",a:"CYCLOPS",actor:"제임스 마스든",origin:"10005",at:"10005",s:"stable",sig:87,
+   conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
+   note:"엑스맨 잔존 인원을 재편 중. 원적 지구 방어선을 유지."},
+  {n:"비스트",a:"BEAST",actor:"켈시 그래머",origin:"10005",at:"10005",s:"stable",sig:84,
+   conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
+   note:"시간선 붕괴 속도를 자체 산출. TVA 추정치와 오차 3% 이내로 일치."},
+
+  /* ---- 수렴점 ---- */
+  {n:"닥터 둠",a:"DOCTOR DOOM",actor:"로버트 다우니 주니어",origin:"DOOM",at:"DOOM",via:"828",s:"hostile",sig:100,
+   conf:"confirmed", src:"〈판타스틱 4: 새로운 출발〉 쿠키 영상 — EARTH-828 출현 후 귀환",
+   note:"EARTH-828에 출현한 뒤 라트베리아로 귀환했다. 현재 좌표에서 수렴 작업을 진행 중. 접근 금지."},
+  {n:"미확인 변종",a:"UNKNOWN VARIANT",actor:"—",origin:"DOOM",at:"DOOM",s:"lost",sig:12,
+   conf:"unknown", src:"근거 없음",
+   note:"신호 패턴이 기존 데이터베이스와 일치하지 않음. 분류 보류."}
+];
+
+const GRADES = [
+  {min:0,   ko:"신입 요원",  en:"PROBATIONARY", g:0},
+  {min:120, ko:"정규 요원",  en:"FIELD AGENT",  g:1},
+  {min:420, ko:"선임 요원",  en:"SENIOR AGENT", g:2},
+  {min:900, ko:"감독관",     en:"SUPERVISOR",   g:3},
+];
+
+const FIELD_CODES = {
+  "H240-01":{n:"한남 H240 · 전면 외벽", p:50},
+  "H240-02":{n:"한남 H240 · 계단 게이트", p:50},
+  "SHT-186":{n:"녹사평역 가로변쉘터", p:50},
+  "SHT-190":{n:"이태원역 가로변쉘터", p:50},
+  "SHT-197":{n:"한강진역 가로변쉘터", p:50},
+  "LED-SYNC":{n:"해밀턴 × 이태원스크린", p:50},
+  "MTR-6":{n:"6호선 이태원역 스크린도어", p:50},
+};
+
+const FRAGMENTS = [
+  {id:"F1", label:"Σ", hint:"TVA 인장"},
+  {id:"F2", label:"Δ", hint:"시스템 클럭"},
+  {id:"F3", label:"Ω", hint:"수렴점 코어"},
+  {id:"F4", label:"Ψ", hint:"붕괴율 레이블"},
+];
+
+const QUESTIONS = [
+  {q:"당신 앞에 무너지는 세계가 있습니다. 먼저 하는 일은?",
+   o:[["남은 사람을 먼저 대피시킨다","616"],["왜 무너지는지 원인을 분석한다","828"],["나 같은 사람들을 먼저 찾는다","10005"]]},
+  {q:"당신이 가진 능력을 세상이 두려워한다면?",
+   o:[["책임지고 증명해 보인다","616"],["더 나은 쓰임을 설계한다","828"],["이해를 구하지 않는다","10005"]]},
+  {q:"미지의 문이 열렸습니다.",
+   o:[["누군가 다치기 전에 닫는다","616"],["가장 먼저 들어가 본다","828"],["문 너머에 나 같은 존재가 있는지 본다","10005"]]},
+];
+
+/* ============================ STATE ============================ */
+const KEY = "tva_seoul_v2";
+const mem = {};
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem(KEY)) || mem.d || null; }catch(e){ return mem.d || null; } },
+  set(d){ mem.d = d; try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+};
+const todayKey = () => { const t=new Date(); return `${t.getFullYear()}-${t.getMonth()+1}-${t.getDate()}`; };
+
+let G = store.get() || null;      // game state
+let filterU="ALL", filterS="ALL", filterC="ALL", query="", selected=null;
+let signals = [], sigSeq = 0;
+
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+const decayPct = () => Math.max(0, Math.min(100,(Date.now()-CAMPAIGN_START)/(RELEASE-CAMPAIGN_START)*100));
+const gradeOf = p => GRADES.slice().reverse().find(g => p >= g.min);
+const nextGrade = p => GRADES.find(g => p < g.min);
+
+function newAgent(fac){
+  return { fac, no: 10000 + Math.floor(Math.random()*80000), pts:0, obs:0, field:[], frags:[],
+           streak:1, lastDay: todayKey(), dayOffset:0, joined: Date.now() };
+}
+function save(){ store.set(G); }
+
+/* ============================ TOAST ============================ */
+function toast(title, msg, kind){
+  const box = $("#toasts");
+  const d = document.createElement("div");
+  d.className = "toast" + (kind ? " "+kind : "");
+  d.innerHTML = `<div class="t">${title}</div><div class="m">${msg}</div>`;
+  box.appendChild(d);
+  setTimeout(()=>{ d.style.transition="opacity .4s"; d.style.opacity="0"; setTimeout(()=>d.remove(),420); }, 3600);
+  while(box.children.length > 4) box.firstChild.remove();
+}
+
+/* ============================ ONBOARDING ============================ */
+let onbStep = 0, onbAns = [];
+function openOnb(){
+  onbStep = 0; onbAns = [];
+  $("#onb").classList.remove("hide");
+  renderOnb();
+}
+function renderOnb(){
+  const body = $("#onb-body"), next = $("#onb-next"), step = $("#onb-step");
+  if(onbStep < QUESTIONS.length){
+    const q = QUESTIONS[onbStep];
+    step.textContent = `STEP ${onbStep+1} / ${QUESTIONS.length}`;
+    next.textContent = onbStep === QUESTIONS.length-1 ? "배정 ▸" : "NEXT ▸";
+    next.disabled = onbAns[onbStep] === undefined;
+    body.innerHTML = `
+      <h2>성향 판정</h2>
+      <p>서울지부는 요원을 적합한 시간선에 배정합니다. 세 개의 질문에 답하십시오.</p>
+      <div class="q"><div class="qt">${q.q}</div><div class="opts" id="opts"></div></div>`;
+    const wrap = $("#opts");
+    q.o.forEach(([label, fac], i)=>{
+      const b = document.createElement("button");
+      b.className = "opt" + (onbAns[onbStep] === i ? " on" : "");
+      b.textContent = label;
+      b.onclick = ()=>{ onbAns[onbStep] = i; renderOnb(); };
+      wrap.appendChild(b);
+    });
+  } else {
+    const tally = {};
+    onbAns.forEach((ai,qi)=>{ const f = QUESTIONS[qi].o[ai][1]; tally[f]=(tally[f]||0)+1; });
+    const fac = Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
+    G = newAgent(fac); save();
+    const u = UNIVERSES[fac];
+    step.textContent = "ASSIGNMENT COMPLETE";
+    next.textContent = "콘솔 진입 ▸"; next.disabled = false;
+    body.innerHTML = `
+      <h2 style="color:${u.hex}">${u.code} 배정</h2>
+      <p>당신은 <b style="color:${u.hex}">${u.name}</b> 시간선 소속 요원으로 소집되었습니다.<br>${u.desc}</p>
+      <div style="border:1px solid var(--line2);background:#160C05;padding:16px;margin-top:4px">
+        <div class="mono" style="font-size:8.5px;letter-spacing:1.6px;color:var(--dim)">AGENT NUMBER</div>
+        <div class="mono glow" style="font-size:30px;font-weight:700;color:var(--amber);margin-top:6px">No. ${G.no}</div>
+        <div style="font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6">
+          이 번호는 변경되지 않습니다. 관측 보고를 누적해 등급을 올리면 요원증의 형태가 바뀝니다.</div>
+      </div>`;
+  }
+}
+$("#onb-next").onclick = ()=>{
+  if(onbStep < QUESTIONS.length){ onbStep++; renderOnb(); }
+  else { $("#onb").classList.add("hide"); boot(); toast("소집 완료", `No. ${G.no} · 관측을 시작하십시오`); }
+};
+
+/* ============================ STREAK ============================ */
+function checkStreak(){
+  if(!G) return;
+  const t = todayKey();
+  if(G.lastDay === t) return;
+  const last = new Date(G.lastDay), now = new Date(t);
+  const gap = Math.round((now - last)/864e5);
+  if(gap === 1){ G.streak++; toast("일일 브리핑", `연속 접속 ${G.streak}일 · 기여도 +10`); G.pts += 10; }
+  else if(gap > 1){
+    const before = gradeOf(G.pts).g;
+    G.streak = 1; G.pts = Math.max(0, Math.round(G.pts*0.85));
+    const after = gradeOf(G.pts).g;
+    toast("접속 단절", after < before ? "스트릭 소실 · 등급이 하락했습니다" : "스트릭 소실 · 기여도 15% 감소", "warn");
+  }
+  G.lastDay = t; save();
+}
+
+/* ============================ SCORING ============================ */
+function award(pts, label, kind){
+  const before = gradeOf(G.pts).g;
+  G.pts += pts; G.obs++;
+  const after = gradeOf(G.pts).g;
+  save(); renderAgent(); renderFactions();
+  if(after > before){
+    const g = GRADES[after];
+    toast("등급 상승", `${g.ko} (${g.en}) — 요원증이 갱신되었습니다`, "gold");
+  }
+  pushLog(label, kind || "me");
+}
+
+/* ============================ SIGNALS ============================ */
+function spawnSignal(){
+  if(!G) return;
+  const uni = FACTIONS[Math.floor(Math.random()*FACTIONS.length)];
+  const u = UNIVERSES[uni];
+  const mine = uni === G.fac;
+  /* 기존 신호와 겹치지 않는 좌표를 찾는다 (최대 12회 시도) */
+  let x, y, ok = false;
+  for(let i=0; i<12 && !ok; i++){
+    const ang = Math.random()*Math.PI*2, rad = u.r*(0.30 + Math.random()*0.55);
+    x = u.x + Math.cos(ang)*rad; y = u.y + Math.sin(ang)*rad*0.82;
+    ok = signals.every(s => Math.hypot(s.x-x, s.y-y) > 44);
+  }
+  signals.push({
+    id: ++sigSeq, uni, x, y,
+    born: Date.now(), life: 16000 + Math.random()*8000,
+    val: mine ? 14 : 8, mine
+  });
+  pushLog(`${u.code}에 <b>미분류 신호</b> 출현 — 관측 보고 대기`, "");
+}
+function claimSignal(s){
+  signals = signals.filter(x => x.id !== s.id);
+  const u = UNIVERSES[s.uni];
+  award(s.val, `<b>관측 보고</b> 접수 — ${u.code} · 기여도 +${s.val}`);
+  toast("관측 보고", `${u.code} · +${s.val}`);
+}
+function expireSignals(){
+  const now = Date.now();
+  const gone = signals.filter(s => now - s.born > s.life);
+  gone.forEach(s => pushLog(`${UNIVERSES[s.uni].code} 신호 소실 — 보고되지 않음`, "miss"));
+  if(gone.length) signals = signals.filter(s => now - s.born <= s.life);
+}
+
+/* ============================ FIELD CODES ============================ */
+function submitCode(){
+  if(!G) return;
+  const raw = ($("#code-in").value || "").trim().toUpperCase();
+  if(!raw) return;
+  $("#code-in").value = "";
+  const f = FIELD_CODES[raw];
+  if(!f){ toast("코드 오류", "등록되지 않은 관측 코드입니다", "warn"); return; }
+  if(G.field.includes(raw)){ toast("중복 보고", `${f.n} — 이미 보고된 지점입니다`, "warn"); return; }
+  G.field.push(raw);
+  award(f.p, `<b>현장 관측</b> — ${f.n} · 기여도 +${f.p}`);
+  toast("현장 관측", `${f.n} · +${f.p}`, "gold");
+  if(G.field.length === Object.keys(FIELD_CODES).length){
+    G.pts += 200; save(); renderAgent(); renderFactions();
+    pushLog(`<b>완전 관측 달성</b> — 이태원 전 구간 7지점 · 보너스 +200`, "me");
+    toast("완전 관측", "이태원 1.5km 전 구간 달성 · +200", "gold");
+  }
+  renderCodes();
+}
+
+/* ============================ FRAGMENTS ============================ */
+function findFragment(id){
+  if(!G || G.frags.includes(id)) return;
+  G.frags.push(id); G.pts += 30; save();
+  const f = FRAGMENTS.find(x=>x.id===id);
+  toast("좌표 조각 발견", `${f.label} — ${f.hint} · 기여도 +30`, "gold");
+  pushLog(`<b>좌표 조각 ${f.label}</b> 발견 — ${G.frags.length} / 4`, "me");
+  renderAgent(); renderFrags(); renderFactions();
+  if(G.frags.length === FRAGMENTS.length){
+    G.pts += 150; save(); renderAgent(); renderFactions();
+    toast("해독 완료", "좌표 해독 성공 · 진영 전체 보너스 +150", "gold");
+    pushLog(`<b>좌표 해독 완료</b> — ${UNIVERSES[G.fac].code} 진영 전체 보너스`, "me");
+  }
+}
+
+/* ============================ FACTION SIM ============================ */
+function facScore(f){
+  const day = Math.floor((Date.now()-CAMPAIGN_START)/864e5);
+  const seed = [7919, 6421, 5347][FACTIONS.indexOf(f)];
+  const base = 2400 + ((seed*(day+11)) % 900) + Math.round(Math.sin(day*0.7 + seed)*220);
+  return base + (G && G.fac === f ? G.pts : 0);
+}
+function renderFactions(){
+  const box = $("#fac"); if(!box) return;
+  const scores = FACTIONS.map(f => ({f, s: facScore(f)}));
+  const max = Math.max(...scores.map(x=>x.s));
+  const ranked = scores.slice().sort((a,b)=>b.s-a.s);
+  box.innerHTML = "";
+  FACTIONS.forEach(f=>{
+    const u = UNIVERSES[f], sc = scores.find(x=>x.f===f).s;
+    const rank = ranked.findIndex(x=>x.f===f)+1;
+    const pct = (sc/max*100);
+    const me = G && G.fac === f;
+    const d = document.createElement("div");
+    d.className = "fc" + (me ? " me" : "");
+    d.innerHTML = `
+      <div class="top">
+        <span class="nm" style="color:${u.hex}">${u.name}</span>
+        <span class="cd">${u.code}</span>
+        <span class="rk">${rank}위${me?" · 내 진영":""}</span>
+      </div>
+      <div class="pct" style="color:${u.hex}">${pct.toFixed(1)}<span style="font-size:12px">%</span></div>
+      <div class="tr"><div class="fl" style="width:${pct}%;background:${u.hex};box-shadow:0 0 10px ${u.hex}88"></div></div>
+      <div class="mine">${me && G ? `내 기여 ${G.pts.toLocaleString()} / 진영 ${sc.toLocaleString()}` : `안정도 ${sc.toLocaleString()}`}</div>`;
+    box.appendChild(d);
+  });
+}
+
+/* ============================ AGENT PANEL ============================ */
+function renderAgent(){
+  if(!G) return;
+  const gr = gradeOf(G.pts), ng = nextGrade(G.pts), u = UNIVERSES[G.fac];
+  $("#idcard").dataset.g = gr.g;
+  $("#idglow").style.background = u.hex;
+  $("#ag-no").textContent = `No. ${G.no}`;
+  $("#ag-grade").textContent = `${gr.ko} · ${gr.en}`;
+  $("#ag-grade").style.color = gr.g===3 ? "#6E1E0A" : (gr.g===2 ? "var(--gold)" : "var(--amber)");
+  $("#ag-fac").textContent = `${u.name} · ${u.code}`;
+  $("#ag-fac").style.color = gr.g===3 ? "#1C1009" : u.hex;
+  $("#ag-obs").textContent = G.obs;
+  $("#ag-pts").textContent = G.pts.toLocaleString();
+  $("#ag-pts-s").textContent = ng ? `다음 등급까지 ${ng.min - G.pts}` : "최고 등급 도달";
+  $("#ag-str").textContent = `${G.streak}일`;
+  $("#ag-fld").textContent = `${G.field.length} / ${Object.keys(FIELD_CODES).length}`;
+  $("#s-mine").textContent = G.pts.toLocaleString();
+  $("#agent-clr").textContent = `CLEARANCE ${gr.g+1} · ${gr.en}`;
+  $("#clr").textContent = `AGENT No.${G.no} · ${gr.ko}`;
+  $("#ag-obs-s").textContent = G.obs ? "관측 보고 누적" : "신호를 클릭해 보고하십시오";
+}
+function renderCodes(){
+  const box = $("#codes"); box.innerHTML = "";
+  Object.entries(FIELD_CODES).forEach(([k,v])=>{
+    const got = G && G.field.includes(k);
+    const d = document.createElement("span");
+    d.className = "cd" + (got ? " got" : "");
+    d.textContent = got ? `✓ ${v.n}` : `▪ ${k}`;
+    d.title = v.n;
+    box.appendChild(d);
+  });
+}
+function renderFrags(){
+  const box = $("#frag"); box.innerHTML = "";
+  FRAGMENTS.forEach(f=>{
+    const got = G && G.frags.includes(f.id);
+    const d = document.createElement("span");
+    d.className = "fg" + (got ? " got" : "");
+    d.textContent = got ? f.label : "?";
+    d.title = got ? f.hint : "미발견";
+    box.appendChild(d);
+  });
+  const n = G ? G.frags.length : 0;
+  $("#frag-n").textContent = `${n} / 4`;
+  if(n === 4){
+    const s = document.createElement("span");
+    s.className = "mono"; s.style.cssText = "font-size:10px;color:var(--gold);letter-spacing:1.4px;margin-left:8px";
+    s.textContent = "DECODED · Σ Δ Ω Ψ";
+    box.appendChild(s);
+  }
+}
+
+/* ============================ HEADER ============================ */
+function tickHeader(){
+  $("#s-total").textContent = pad(HEROES.length);
+  $("#s-moved").textContent = pad(HEROES.filter(h=>h.at!==h.origin).length);
+  const diff = RELEASE - Date.now();
+  $("#s-cd").textContent = diff>0
+    ? `${Math.floor(diff/864e5)}D ${pad(Math.floor(diff/36e5)%24)}:${pad(Math.floor(diff/6e4)%60)}:${pad(Math.floor(diff/1e3)%60)}`
+    : "수렴 완료";
+  const dp = decayPct();
+  $("#s-decay").textContent = dp.toFixed(1)+"%";
+  $("#s-gauge").style.width = dp+"%";
+  const t = new Date();
+  $("#map-ts").textContent = `${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())} KST`;
+  $("#sysclock").textContent =
+    `Q VAR> ${String(Math.floor(Date.now()/1000)%10000).padStart(4,"0")}.${pad(t.getMinutes())}.${pad(t.getSeconds())} // 9751.202`;
+}
+
+/* ============================ MAP ============================ */
+const NS = "http://www.w3.org/2000/svg";
+const el = (t,a={}) => { const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
+function heroPos(h,i,count,t){
+  const u = UNIVERSES[h.at];
+  const ang = (i/Math.max(count,1))*Math.PI*2 + t*(h.s==="transit"?.00022:.00009);
+  const rad = u.r*(h.s==="transit"?.78:.62) + (i%3)*7;
+  return { x:u.x+Math.cos(ang)*rad, y:u.y+Math.sin(ang)*rad*.82 };
+}
+function branchPath(x1,y1,x2,y2,t,amp){
+  const mx=(x1+x2)/2, my=(y1+y2)/2, dx=x2-x1, dy=y2-y1;
+  const nx=-dy, ny=dx, len=Math.hypot(nx,ny)||1, w=Math.sin(t*0.0012)*amp;
+  return `M${x1},${y1} Q${mx+nx/len*w},${my+ny/len*w} ${x2},${y2}`;
+}
+function drawMap(t){
+  const svg = $("#map"); svg.innerHTML = "";
+  const dp = decayPct()/100;
+
+  const defs = el("defs");
+  Object.values(UNIVERSES).forEach(u=>{
+    const g = el("radialGradient",{id:"g"+u.id});
+    g.appendChild(el("stop",{offset:"0%","stop-color":u.hex,"stop-opacity":".24"}));
+    g.appendChild(el("stop",{offset:"68%","stop-color":u.hex,"stop-opacity":".05"}));
+    g.appendChild(el("stop",{offset:"100%","stop-color":u.hex,"stop-opacity":"0"}));
+    defs.appendChild(g);
+  });
+  svg.appendChild(defs);
+
+  const mesh = el("g",{opacity:".5"});
+  for(let x=10;x<880;x+=16) for(let y=10;y<560;y+=16)
+    mesh.appendChild(el("circle",{cx:x,cy:y,r:".6",fill:"#5C3410"}));
+  svg.appendChild(mesh);
+
+  const doom = UNIVERSES.DOOM;
+  FACTIONS.forEach((id,k)=>{
+    const u = UNIVERSES[id];
+    svg.appendChild(el("path",{d:branchPath(u.x,u.y,doom.x,doom.y,t+k*900,26+k*8),
+      stroke:"#C1571F",fill:"none","stroke-width":(.7+dp*2.4).toFixed(2),
+      "stroke-dasharray":"4 6","stroke-dashoffset":-(t*.02)%10, opacity:(.2+dp*.55).toFixed(2)}));
+  });
+
+  Object.values(UNIVERSES).forEach(u=>{
+    const dim = filterU!=="ALL" && filterU!==u.id, op = dim ? .28 : 1;
+    const mine = G && G.fac === u.id;
+    svg.appendChild(el("circle",{cx:u.x,cy:u.y,r:u.r*1.55,fill:`url(#g${u.id})`,opacity:op}));
+    const pulse = u.id==="DOOM" ? 1+Math.sin(t*.0016)*.045 : 1;
+    svg.appendChild(el("circle",{cx:u.x,cy:u.y,r:u.r*pulse,fill:"none",stroke:u.hex,
+      "stroke-width":u.id==="DOOM"?"1.7":(mine?"1.8":"1.1"),
+      "stroke-opacity":(u.id==="DOOM"?.8:(mine?.95:.5))*op,
+      "stroke-dasharray":u.id==="DOOM"?"8 5":"none"}));
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{
+      const d=u.r+13;
+      svg.appendChild(el("path",{d:`M${u.x+sx*d},${u.y+sy*d-sy*7} L${u.x+sx*d},${u.y+sy*d} L${u.x+sx*d-sx*7},${u.y+sy*d}`,
+        stroke:u.hex,"stroke-width":"1",fill:"none",opacity:.45*op}));
+    });
+    /* DOOM core = fragment Ω */
+    const core = el("circle",{cx:u.x,cy:u.y,r:u.id==="DOOM"?4.5:2.6,fill:u.hex,opacity:.9*op});
+    if(u.id==="DOOM"){ core.style.cursor="pointer"; core.addEventListener("click",()=>findFragment("F3")); }
+    svg.appendChild(core);
+
+    const c1=el("text",{x:u.x,y:u.y-u.r-27,"text-anchor":"middle",class:"uni-code",fill:u.hex,opacity:op});
+    c1.textContent=u.code; svg.appendChild(c1);
+    const c2=el("text",{x:u.x,y:u.y-u.r-10,"text-anchor":"middle",class:"uni-name",opacity:op});
+    c2.textContent=u.name + (mine ? "  ◂ 내 진영" : ""); svg.appendChild(c2);
+    const here = HEROES.filter(h=>h.at===u.id);
+    const cnt = here.length;
+    const seized = here.some(h=>h.s==="hostile");          // 적대 개체 점거
+    const allies = here.filter(h=>h.s!=="hostile" && h.s!=="lost").length;
+    let stateTxt, stateCol;
+    if(seized){ stateTxt = "COMPROMISED — 둠 점령"; stateCol = "#C1571F"; }
+    else if(cnt===0){ stateTxt = "EVACUATED — 잔류 없음"; stateCol = "#C1571F"; }
+    else if(allies===0){ stateTxt = "NO CONTACT — 교신 두절"; stateCol = "#A85F14"; }
+    else { stateTxt = `OBSERVED ${pad(cnt)}`; stateCol = "#8A6A44"; }
+    const c3=el("text",{x:u.x,y:u.y+u.r+19,"text-anchor":"middle",class:"uni-cnt",fill:stateCol,opacity:op});
+    c3.textContent = stateTxt; svg.appendChild(c3);
+    /* 점령 · 공동 상태 링 */
+    if((seized || allies===0) && u.id!=="DOOM"){
+      svg.appendChild(el("circle",{cx:u.x,cy:u.y,r:u.r*0.52,fill:"none",stroke:"#C1571F",
+        "stroke-width": seized ? "1.4" : "1", "stroke-dasharray": seized ? "6 4" : "3 7",
+        "stroke-opacity":((seized?.7:.5)*op).toFixed(2)}));
+    }
+  });
+
+  /* variants */
+  Object.keys(UNIVERSES).forEach(uid=>{
+    const list = HEROES.filter(h=>h.at===uid);
+    list.forEach((h,i)=>{
+      const p = heroPos(h,i,list.length,t), st = STATUS[h.s];
+      const vis = passes(h), isSel = selected && selected.n===h.n;
+      const g = el("g",{opacity: vis?"1":".12"});
+      if(h.at!==h.origin && vis){
+        const o = UNIVERSES[h.origin];
+        g.appendChild(el("path",{d:branchPath(o.x,o.y,p.x,p.y,t+i*400,14),
+          stroke:"#FFEDAC","stroke-width":".8","stroke-dasharray":"2 5",fill:"none",opacity:".32"}));
+      }
+      /* 경유 이력 — 다녀온 뒤 되돌아온 경로 */
+      if(h.via && UNIVERSES[h.via] && vis){
+        const v = UNIVERSES[h.via];
+        g.appendChild(el("path",{d:branchPath(v.x,v.y,p.x,p.y,t+i*260,20),
+          stroke:"#C1571F","stroke-width":"1","stroke-dasharray":"7 4",fill:"none",opacity:".42"}));
+        const mid = { x:(v.x+p.x)/2, y:(v.y+p.y)/2 - 16 };
+        const lb = el("text",{x:mid.x,y:mid.y,"text-anchor":"middle",
+          style:"font-family:var(--mono);font-size:8px;letter-spacing:1px;fill:#C1571F"});
+        lb.textContent = "출현 후 귀환";
+        g.appendChild(lb);
+      }
+      if(isSel){
+        g.appendChild(el("rect",{x:p.x-13,y:p.y-13,width:26,height:26,fill:"none",
+          stroke:st.color,"stroke-width":"1","stroke-opacity":".6"}));
+        g.appendChild(el("circle",{cx:p.x,cy:p.y,r:17+Math.sin(t*.005)*3,fill:"none",
+          stroke:st.color,"stroke-width":".8","stroke-opacity":".35"}));
+      }
+      const c = el("circle",{cx:p.x,cy:p.y,r:isSel?7.5:5.2,fill:st.color,class:"hero-dot",
+        stroke:"#090502","stroke-width":"1.6"});
+      c.style.filter = `drop-shadow(0 0 ${isSel?10:6}px ${st.color})`;
+      c.addEventListener("click",()=>select(h));
+      const ttl=el("title"); ttl.textContent=`${h.n} — ${st.label} / SIG ${h.sig}%`;
+      c.appendChild(ttl); g.appendChild(c);
+      if(isSel){
+        const tx=el("text",{x:p.x,y:p.y-19,"text-anchor":"middle",
+          style:"font-family:var(--sans);font-size:12px;font-weight:800;fill:#FFEDAC"});
+        tx.textContent=h.n; g.appendChild(tx);
+      }
+      svg.appendChild(g);
+    });
+  });
+
+  /* SIGNALS — 게임 레이어 */
+  const now = Date.now();
+  signals.forEach(s=>{
+    const age = (now - s.born)/s.life;         // 0 → 1
+    const remain = 1 - age;
+    const col = s.mine ? UNIVERSES[s.uni].hex : "#FFEDAC";
+    const g = el("g",{class:"sig"});
+    /* expanding ping */
+    for(let k=0;k<2;k++){
+      const ph = ((t*0.0009 + k*0.5) % 1);
+      g.appendChild(el("circle",{cx:s.x,cy:s.y,r:9+ph*22,fill:"none",stroke:col,
+        "stroke-width":"1","stroke-opacity":(0.5*(1-ph)).toFixed(2)}));
+    }
+    /* countdown ring */
+    const R=13, C=2*Math.PI*R;
+    g.appendChild(el("circle",{cx:s.x,cy:s.y,r:R,fill:"none",stroke:"#3A2413","stroke-width":"2.4"}));
+    g.appendChild(el("circle",{cx:s.x,cy:s.y,r:R,fill:"none",stroke:col,"stroke-width":"2.4",
+      "stroke-dasharray":`${(C*remain).toFixed(1)} ${C}`,
+      transform:`rotate(-90 ${s.x} ${s.y})`,"stroke-linecap":"butt"}));
+    /* core diamond */
+    g.appendChild(el("path",{d:`M${s.x},${s.y-6} L${s.x+6},${s.y} L${s.x},${s.y+6} L${s.x-6},${s.y} Z`,
+      fill:col, style:`filter:drop-shadow(0 0 8px ${col})`}));
+    /* hit area */
+    const hit = el("circle",{cx:s.x,cy:s.y,r:20,fill:"transparent"});
+    hit.style.cursor="pointer";
+    hit.addEventListener("click",()=>claimSignal(s));
+    const ttl=el("title"); ttl.textContent=`미분류 신호 — 관측 보고 (+${s.val})`;
+    hit.appendChild(ttl);
+    g.appendChild(hit);
+    const lb = el("text",{x:s.x,y:s.y-20,"text-anchor":"middle",
+      style:`font-family:var(--mono);font-size:9px;letter-spacing:1px;fill:${col}`});
+    lb.textContent = `+${s.val}`;
+    g.appendChild(lb);
+    svg.appendChild(g);
+  });
+}
+
+/* ============================ FILTER / ROSTER / DOSSIER ============================ */
+function passes(h){
+  if(filterU!=="ALL" && h.at!==filterU) return false;
+  if(filterS==="MOVED" && h.at===h.origin) return false;
+  if(filterS!=="ALL" && filterS!=="MOVED" && h.s!==filterS) return false;
+  if(filterC!=="ALL" && h.conf!==filterC) return false;
+  if(query){
+    const q=query.toLowerCase();
+    if(!(h.n.toLowerCase().includes(q)||h.a.toLowerCase().includes(q)||h.actor.toLowerCase().includes(q))) return false;
+  }
+  return true;
+}
+function buildFilters(){
+  const f=$("#filters"); f.innerHTML="";
+  const mk=(label,active,warn,fn)=>{
+    const b=document.createElement("button");
+    b.className="chip"+(active?" on":"")+(warn?" warn":"");
+    b.textContent=label; b.onclick=fn; f.appendChild(b);
+  };
+  mk("전체 지구",filterU==="ALL",false,()=>{filterU="ALL";buildFilters();buildRoster();});
+  Object.values(UNIVERSES).forEach(u=>
+    mk(u.name,filterU===u.id,u.id==="DOOM",()=>{filterU=u.id;buildFilters();buildRoster();}));
+  const sep=document.createElement("span");
+  sep.style.cssText="width:1px;background:var(--line2);margin:0 3px"; f.appendChild(sep);
+  mk("전체 상태",filterS==="ALL",false,()=>{filterS="ALL";buildFilters();buildRoster();});
+  mk("원적 이탈",filterS==="MOVED",false,()=>{filterS="MOVED";buildFilters();buildRoster();});
+  Object.entries(STATUS).forEach(([k,v])=>
+    mk(v.label,filterS===k,k==="hostile",()=>{filterS=k;buildFilters();buildRoster();}));
+  const sep2=document.createElement("span");
+  sep2.style.cssText="width:1px;background:var(--line2);margin:0 3px"; f.appendChild(sep2);
+  mk("전체 근거",filterC==="ALL",false,()=>{filterC="ALL";buildFilters();buildRoster();});
+  Object.entries(CONF).forEach(([k,v])=>
+    mk(v.mark+" "+v.label,filterC===k,false,()=>{filterC=k;buildFilters();buildRoster();}));
+  const s=document.createElement("div"); s.className="srch";
+  s.innerHTML=`<span class="mono" style="color:var(--amber-dim);font-size:10px">⌕</span>`;
+  const inp=document.createElement("input");
+  inp.placeholder="SEARCH — 이름 · 배우"; inp.value=query;
+  inp.oninput=e=>{query=e.target.value;buildRoster();};
+  s.appendChild(inp); f.appendChild(s);
+}
+function buildRoster(){
+  const box=$("#roster"), list=HEROES.filter(passes);
+  $("#r-count").textContent=`${pad(list.length)} / ${pad(HEROES.length)}`;
+  box.innerHTML="";
+  if(!list.length){ box.innerHTML=`<div class="empty">NO MATCHING VARIANT</div>`; return; }
+  list.forEach(h=>{
+    const st=STATUS[h.s], ou=UNIVERSES[h.origin], au=UNIVERSES[h.at], moved=h.at!==h.origin;
+    const cf=CONF[h.conf]||CONF.unknown;
+    const row=document.createElement("div");
+    row.className="row"+(selected&&selected.n===h.n?" sel":"");
+    row.innerHTML=`
+      <div class="av" style="background:${au.hex}">${h.n.slice(0,1)}</div>
+      <div><div class="nm">${h.n}</div>
+        <div class="mt"><span style="color:${cf.color}">${cf.mark}</span> ${ou.code} ${moved?`▸ <b>${au.code}</b>`:`· 원적 유지`} · SIG ${h.sig}%</div></div>
+      <div class="st" style="color:${st.color};border-color:${st.color}55">${st.label}</div>`;
+    row.onclick=()=>select(h);
+    box.appendChild(row);
+  });
+}
+function select(h){
+  selected=h; buildRoster();
+  const st=STATUS[h.s], ou=UNIVERSES[h.origin], au=UNIVERSES[h.at], moved=h.at!==h.origin;
+  const cf=CONF[h.conf]||CONF.unknown;
+  const idx=HEROES.indexOf(h)+1;
+  $("#d-id").textContent=`ID-${String(idx).padStart(4,"0")}`;
+  $("#detail").innerHTML=`
+    <div class="dhero"><div class="glowbox" style="background:${au.hex}"></div>
+      <div class="dname">${h.n}</div>
+      <div class="dalias">${h.a}${h.actor!=="—"?" · "+h.actor:""} · ${223+idx}/${231+idx}/A</div></div>
+    <div class="dgrid">
+      <div class="dg"><div class="k">원적 지구 / ORIGIN</div><div class="v" style="color:${ou.hex}">${ou.code}</div></div>
+      <div class="dg"><div class="k">현재 관측 / LOCATED</div>
+        <div class="v ${moved?'glow':''}" style="color:${moved?'#FFEDAC':au.hex}">${au.code}${moved?' ▸ 이탈':''}</div></div>
+      <div class="dg"><div class="k">상태 / STATUS</div><div class="v" style="color:${st.color}">${st.en}</div></div>
+      <div class="dg"><div class="k">신뢰도 / CONFIDENCE</div>
+        <div class="v" style="color:${cf.color}">${cf.mark} ${cf.en}</div></div>
+    </div>
+    <div style="padding:12px 18px;border-bottom:1px solid var(--line)">
+      <div class="mono" style="font-size:8.5px;letter-spacing:1.5px;color:var(--dim)">관측 근거 / SOURCE</div>
+      <div style="font-size:11.5px;margin-top:5px;color:${cf.color};line-height:1.5">${h.src}</div>
+      ${h.via ? `<div class="mono" style="font-size:9px;color:var(--burnt);margin-top:7px;letter-spacing:.6px">
+        경유 이력 ▸ ${UNIVERSES[h.via].code} 출현 후 ${au.code} 귀환</div>` : ""}
+      <div class="mono" style="font-size:8.5px;color:var(--faint);margin-top:6px">최종 관측 ${lastSeen(h)}</div>
+    </div>
+    <div class="dnote">${h.note}</div>
+    <div class="dbar"><div class="k">SIGNAL STRENGTH — ${h.sig}%</div>
+      <div class="btrack"><div class="bfill" style="width:${h.sig}%;background:${st.color};box-shadow:0 0 10px ${st.color}"></div></div></div>
+    <div class="dnote" style="border-top:1px solid var(--line);color:var(--dim);font-size:11.5px">
+      <b style="color:var(--amber)">${au.code} · ${au.name}</b> — ${au.desc}</div>`;
+}
+function lastSeen(h){
+  const m=Math.floor((100-h.sig)*1.7)+(HEROES.indexOf(h)%5);
+  const t=new Date(Date.now()-m*60000);
+  return `${pad(t.getHours())}:${pad(t.getMinutes())} · ${m}m`;
+}
+
+/* ============================ CHROME ============================ */
+function buildLegend(){
+  const l=$("#legend"); l.innerHTML="";
+  Object.entries(STATUS).forEach(([k,v])=>{
+    const d=document.createElement("div"); d.className="lg";
+    d.innerHTML=`<i style="background:${v.color};box-shadow:0 0 6px ${v.color}"></i>${v.en} ${v.label}`;
+    l.appendChild(d);
+  });
+  const d2=document.createElement("div"); d2.className="lg";
+  d2.innerHTML=`<i style="background:transparent;border:1px solid #FFEDAC;transform:rotate(45deg);border-radius:0"></i>미분류 신호 — 클릭해 보고`;
+  l.appendChild(d2);
+}
+function buildKeyrow(){
+  const k=$("#keyrow"); k.innerHTML="";
+  [["F1",1],["ON",0],["LNK",0],["STG",0],["Q1",0],["SET",1],["Q2",0],["STP",0],["UML",0],
+   ["BLN",0],["F-VAR",0],["K-VAR",0],["D32",0],["VD2",1],["VD3",0],["GN2",0],["DF2",0],["CH2",0]]
+   .forEach(([t,lit])=>{ const s=document.createElement("span");
+     s.className="key"+(lit?" lit":""); s.textContent=t; k.appendChild(s); });
+}
+
+/* ============================ LOG ============================ */
+const AMBIENT = [
+  h => `<b>${h.n}</b> 좌표 갱신 — ${UNIVERSES[h.at].code} 구역 내 이동 확인`,
+  h => `${UNIVERSES[h.at].code}에서 <b>${h.n}</b> 신호 재포착 · SIG ${h.sig}%`,
+  h => `<b>${h.n}</b> 시간선 간섭 반응 검출 — 관측 등급 유지`,
+  h => `수렴점 방향 에너지 증가 · <b>${UNIVERSES[h.at].code}</b> 경계 불안정`,
+  h => `TEMPAD SIGNAL MATCH · <b>${h.a}</b> 대조 완료`,
+];
+let evtSeed = 46470152;
+function pushLog(text, kind){
+  const box=$("#log"); if(!box) return;
+  const t=new Date();
+  evtSeed += Math.floor(Math.random()*900)+40;
+  const r=document.createElement("div");
+  r.className="lr new" + (kind ? " "+kind : "");
+  r.innerHTML=`<span class="ev">${evtSeed}=${String(Math.floor(Math.random()*900)+27).padStart(3,"0")}</span>
+               <span class="ts">${pad(t.getHours())}:${pad(t.getMinutes())}:${pad(t.getSeconds())}</span>
+               <span class="bd">${text}</span>`;
+  box.prepend(r);
+  while(box.children.length>50) box.lastChild.remove();
+}
+function ambientLog(){
+  const h=HEROES[Math.floor(Math.random()*HEROES.length)];
+  pushLog(AMBIENT[Math.floor(Math.random()*AMBIENT.length)](h), "");
+}
+
+/* ============================ FRAGMENT HOTSPOTS ============================ */
+$("#seal").addEventListener("click",()=>findFragment("F1"));
+$("#sysclock").addEventListener("click",()=>findFragment("F2"));
+$("#decay-label").addEventListener("click",()=>findFragment("F4"));
+
+/* ============================ FIELD INPUT ============================ */
+$("#code-go").onclick = submitCode;
+$("#code-in").addEventListener("keydown", e => { if(e.key === "Enter") submitCode(); });
+
+/* ============================ DEMO CONTROL ============================ */
+$("#d-day").onclick = ()=>{
+  if(!G) return;
+  const d = new Date(G.lastDay); d.setDate(d.getDate()-1);
+  G.lastDay = `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+  save(); checkStreak(); renderAgent(); renderFactions();
+};
+$("#d-skip").onclick = ()=>{
+  if(!G) return;
+  const d = new Date(G.lastDay); d.setDate(d.getDate()-3);
+  G.lastDay = `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+  save(); checkStreak(); renderAgent(); renderFactions();
+};
+$("#d-sig").onclick = spawnSignal;
+$("#d-reset").onclick = ()=>{
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  mem.d = null; G = null; signals = [];
+  openOnb();
+};
+
+/* ============================ BOOT ============================ */
+function boot(){
+  checkStreak();
+  buildLegend(); buildKeyrow(); buildFilters(); buildRoster();
+  renderAgent(); renderCodes(); renderFrags(); renderFactions(); tickHeader();
+  for(let i=0;i<6;i++) ambientLog();
+  $("#log").querySelectorAll(".lr").forEach(r=>r.classList.remove("new"));
+  setTimeout(spawnSignal, 2500);
+}
+
+/* ---- render loop ----
+   requestAnimationFrame은 탭이 백그라운드일 때 브라우저가 정지시킨다.
+   ① rAF를 먼저 예약하고 본문을 try/catch로 감싸 한 프레임의 예외가 루프를 죽이지 못하게 하고
+   ② rAF가 멎으면 setInterval 폴백이 대신 그린다
+   ③ 숨어 있던 시간만큼 신호 수명을 밀어줘 백그라운드 동안 신호를 놓치지 않게 한다 */
+const t0 = performance.now();
+let lastFrame = 0, hiddenAt = 0;
+
+function render(){
+  const now = performance.now();
+  lastFrame = Date.now();
+  try{ expireSignals(); drawMap(now - t0); }catch(e){ /* 한 프레임 실패는 무시 */ }
+}
+(function loop(){ requestAnimationFrame(loop); render(); })();
+
+/* rAF가 250ms 이상 멈춰 있으면 폴백으로 직접 렌더 */
+setInterval(()=>{ if(Date.now() - lastFrame > 250) render(); }, 200);
+
+document.addEventListener("visibilitychange", ()=>{
+  if(document.hidden){ hiddenAt = Date.now(); }
+  else if(hiddenAt){
+    const away = Date.now() - hiddenAt;          // 자리를 비운 동안은 신호가 늙지 않는다
+    signals.forEach(s => s.born += away);
+    hiddenAt = 0; render();
+  }
+});
+
+setInterval(tickHeader, 1000);
+setInterval(ambientLog, 6500);
+setInterval(()=>{ if(G && !document.hidden && signals.length < 3) spawnSignal(); }, 13000);
+
+/* 시연 모드 — ?demo 또는 #demo 로 진입하면 온보딩 없이 진행된 요원 상태로 시작 (피칭용) */
+function seedDemo(){
+  G = newAgent("616");
+  G.no = 40217; G.pts = 486; G.obs = 23; G.streak = 9;
+  G.field = ["H240-01","H240-02","SHT-190","LED-SYNC"];
+  G.frags = ["F1","F3"];
+  save();
+}
+const wantDemo = /(\?|&)demo\b/.test(location.search) || location.hash === "#demo";
+if(!G && wantDemo) seedDemo();
+
+if(G){ boot(); if(wantDemo){ spawnSignal(); spawnSignal(); render(); } }
+else openOnb();
+</script>

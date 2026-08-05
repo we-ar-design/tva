@@ -1,0 +1,497 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>당신은 어느 팀입니까 — 〈어벤져스: 둠스데이〉</title>
+<style>
+/* =========================================================
+   PUBLIC GATE  ·  일반 관객 전용
+   TVA Design System의 「Paper」 계열 — 코어 콘솔(다크 CRT)과 명도 반전
+   금칙 준수: TVA 용어 없음 / 회원가입 없음 / 세계관 설명 없음
+   ========================================================= */
+:root{
+  --paper:#EFE3CC; --paper2:#E7D9BD; --paper3:#DCCBA9;
+  --ink:#2A1608; --ink2:#6E4A2A; --ink3:#9A7B52;
+  --line:#D2BE9A; --line2:#BCA47C;
+  --brick:#6E1E0A; --burnt:#C1571F; --amber:#E08A1E; --gold:#B8912F;
+  --u616:#C1571F; --u10005:#8C2A12; --u828:#B8912F;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+.mono{font-family:var(--mono)}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+
+/* ---- 쿼터서클 모자이크 밴드 (브랜드 모티프) ---- */
+.mosaic{display:grid;grid-template-columns:repeat(16,1fr);height:10px}
+.mosaic i{display:block}
+
+/* ---- header ---- */
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.hbar{max-width:920px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.title{font-size:13px;font-weight:800;letter-spacing:-.3px}
+.title span{color:var(--ink3);font-weight:600}
+.hsp{flex:1}
+.cd{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--brick);font-variant-numeric:tabular-nums}
+.cd b{font-size:10px;color:var(--ink3);font-weight:600;letter-spacing:1px;margin-right:6px}
+
+/* ---- hero ---- */
+.hero{padding:56px 0 44px;text-align:center}
+.hero .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--burnt);margin-bottom:16px}
+.hero h1{margin:0 0 16px;font-size:38px;font-weight:900;letter-spacing:-1.6px;line-height:1.18}
+.hero p{margin:0 auto 26px;max-width:520px;font-size:15px;line-height:1.75;color:var(--ink2)}
+.btn{display:inline-block;font-family:var(--sans);font-size:15px;font-weight:700;padding:15px 34px;
+  border:0;background:var(--brick);color:var(--paper);cursor:pointer;transition:.15s;letter-spacing:-.2px}
+.btn:hover{background:var(--burnt)}
+.btn.ghost{background:transparent;color:var(--brick);border:1.5px solid var(--brick)}
+.btn.ghost:hover{background:var(--brick);color:var(--paper)}
+.btn.sm{font-size:13px;padding:11px 22px}
+
+/* ---- section ---- */
+section{padding:44px 0;border-top:1px solid var(--line)}
+.sec-k{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--burnt);margin-bottom:10px}
+.sec-h{font-size:25px;font-weight:800;letter-spacing:-.9px;margin:0 0 10px;line-height:1.25}
+.sec-p{font-size:14px;line-height:1.75;color:var(--ink2);margin:0 0 26px;max-width:620px}
+
+/* ---- 3분 요약 ---- */
+.brief{display:grid;gap:10px}
+.bcard{border:1px solid var(--line);background:var(--paper2);padding:16px 18px;display:grid;
+  grid-template-columns:34px 1fr;gap:14px;align-items:start}
+.bcard .n{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--burnt);padding-top:3px}
+.bcard b{display:block;font-size:15px;margin-bottom:5px;letter-spacing:-.3px}
+.bcard p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+
+/* ---- 테스트 ---- */
+.quiz{border:1px solid var(--line2);background:var(--paper2)}
+.qhead{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:1.6px;color:var(--ink3)}
+.qhead .step{margin-left:auto;color:var(--brick);font-weight:700}
+.qbody{padding:22px 20px 24px}
+.qt{font-size:19px;font-weight:800;letter-spacing:-.6px;margin:0 0 18px;line-height:1.4}
+.opts{display:grid;gap:9px}
+.opt{text-align:left;font-family:var(--sans);font-size:14.5px;padding:15px 18px;border:1px solid var(--line2);
+  background:var(--paper);color:var(--ink);cursor:pointer;transition:.13s;line-height:1.5;font-weight:500}
+.opt:hover{border-color:var(--brick);transform:translateX(3px)}
+.prog{display:flex;gap:5px;padding:0 20px 18px}
+.prog i{flex:1;height:3px;background:var(--line);display:block}
+.prog i.on{background:var(--brick)}
+
+/* ---- 결과 카드 ---- */
+.card{border:1.5px solid var(--brick);background:var(--paper);overflow:hidden}
+.card .top{padding:8px 18px;background:var(--brick);color:var(--paper);
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;display:flex}
+.card .top span:last-child{margin-left:auto;opacity:.8}
+.card .body{padding:26px 22px}
+.myteam{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.tdot{width:44px;height:44px;flex:0 0 44px;border-radius:50%}
+.tname{font-size:27px;font-weight:900;letter-spacing:-1px;line-height:1.1}
+.tcode{font-family:var(--mono);font-size:11px;color:var(--ink3);letter-spacing:1.4px;margin-top:4px}
+.tline{font-size:14.5px;color:var(--ink2);line-height:1.7;margin:14px 0 0}
+
+.match{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.mrow{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.mtag{font-family:var(--mono);font-size:10px;letter-spacing:1.4px;color:var(--ink3)}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--paper2);
+  padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;transition:.13s}
+.pill:hover{border-color:var(--brick)}
+.pill i{width:11px;height:11px;border-radius:50%;display:block}
+.pill.on{background:var(--brick);color:var(--paper);border-color:var(--brick)}
+.verdict{border:1px solid var(--line2);background:var(--paper2);padding:20px;margin-top:6px}
+.verdict .vk{font-family:var(--mono);font-size:10px;letter-spacing:1.6px;color:var(--burnt);margin-bottom:8px}
+.verdict .vt{font-size:20px;font-weight:800;letter-spacing:-.6px;line-height:1.45;white-space:pre-line}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+
+/* ---- F&B ---- */
+.fb{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fbc{border:1px solid var(--line);background:var(--paper2);overflow:hidden}
+.fbc .bar{height:46px;display:flex;align-items:center;padding:0 14px;color:var(--paper);font-weight:800;font-size:15px;letter-spacing:-.3px}
+.fbc .bar span{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:1.2px;opacity:.85;font-weight:400}
+.fbc .in{padding:14px}
+.fbc .kv{margin-bottom:11px}
+.fbc .kv:last-child{margin-bottom:0}
+.fbc .k{font-family:var(--mono);font-size:9px;letter-spacing:1.2px;color:var(--ink3);margin-bottom:3px}
+.fbc .v{font-size:13px;line-height:1.55;color:var(--ink)}
+
+/* ---- 특전 / 인증 ---- */
+.weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.wk{border:1px solid var(--line);background:var(--paper2);padding:14px}
+.wk .t{height:5px;margin:-14px -14px 12px}
+.wk .n{font-size:16px;font-weight:800;letter-spacing:-.4px}
+.wk .d{font-family:var(--mono);font-size:10px;color:var(--ink3);margin-top:3px}
+.wk .g{font-size:13px;margin-top:9px;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.fstep{border:1px solid var(--line2);background:var(--paper2);padding:10px 14px;font-size:12.5px;font-weight:600}
+.fstep.last{background:var(--brick);color:var(--paper);border-color:var(--brick)}
+.farrow{color:var(--ink3);font-size:12px}
+
+/* ---- 하단 ---- */
+.gift{border:1px solid var(--line2);background:var(--paper2);padding:22px}
+.gift b{display:block;font-size:17px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.gift p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.core{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:26px 24px;margin-top:12px}
+.core .k{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--amber);margin-bottom:9px}
+.core b{display:block;font-size:19px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.core p{margin:0 0 16px;font-size:13.5px;line-height:1.7;color:#C9B392}
+.core a{display:inline-block;font-size:13px;font-weight:700;padding:11px 22px;background:var(--amber);color:#1A0E03;text-decoration:none}
+
+footer{border-top:1px solid var(--line);padding:22px 0 46px;font-family:var(--mono);
+  font-size:10px;color:var(--ink3);line-height:1.95}
+footer b{color:var(--ink2)}
+
+.hide{display:none!important}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fin{animation:fin .4s ease-out}
+
+@media(max-width:720px){
+  .hero{padding:40px 0 34px} .hero h1{font-size:29px}
+  .fb,.weeks{grid-template-columns:1fr}
+  .sec-h{font-size:21px} .qt{font-size:17px}
+}
+</style>
+
+<div class="mosaic" id="mosaic-top"></div>
+
+<header>
+  <div class="hbar">
+    <div class="title">〈어벤져스: 둠스데이〉 <span>· 2026.12.18 개봉</span></div>
+    <div class="hsp"></div>
+    <div class="cd"><b>개봉까지</b><span id="cd">--</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="eyebrow">3 MINUTES</div>
+    <h1>마블 하나도 몰라도<br>괜찮습니다.</h1>
+    <p>안 본 시리즈가 많아도 됩니다. 3분이면 따라잡고,<br>1분이면 <b>당신이 어느 팀인지</b> 알 수 있습니다.</p>
+    <button class="btn" onclick="document.getElementById('test').scrollIntoView()">우리 팀 확인하기</button>
+  </div>
+
+  <!-- 3분 요약 -->
+  <section>
+    <div class="sec-k">CATCH UP</div>
+    <h2 class="sec-h">딱 이것만 알면 됩니다.</h2>
+    <p class="sec-p">복잡한 설명은 하지 않겠습니다. 이 네 가지면 영화를 보는 데 아무 문제 없습니다.</p>
+    <div class="brief" id="brief"></div>
+  </section>
+
+  <!-- 테스트 -->
+  <section id="test">
+    <div class="sec-k">TEST</div>
+    <h2 class="sec-h">당신은 어느 팀입니까.</h2>
+    <p class="sec-p">세 개의 질문. 가입도, 로그인도 없습니다. 결과만 보고 나가셔도 됩니다.</p>
+
+    <div class="quiz" id="quiz">
+      <div class="qhead"><span>QUESTION</span><span class="step" id="qstep">1 / 3</span></div>
+      <div class="qbody" id="qbody"></div>
+      <div class="prog" id="qprog"></div>
+    </div>
+
+    <div id="result" class="hide"></div>
+  </section>
+
+  <!-- F&B -->
+  <section>
+    <div class="sec-k">PICK YOUR SIDE</div>
+    <h2 class="sec-h">편의점에서도 팀을 고를 수 있습니다.</h2>
+    <p class="sec-p">전국 편의점에서 세 가지 중 하나를 고르세요. 고른 순간이 곧 팀 선언입니다.</p>
+    <div class="fb" id="fb"></div>
+  </section>
+
+  <!-- 특전 -->
+  <section>
+    <div class="sec-k">IN THEATERS</div>
+    <h2 class="sec-h">극장에서 세 번 다른 것을 드립니다.</h2>
+    <p class="sec-p">주차마다 아트카드가 바뀝니다. 세 팀을 다 모으려면 여러 번 오셔야 합니다.</p>
+    <div class="weeks" id="weeks"></div>
+
+    <div class="sec-k" style="margin-top:8px">AFTER</div>
+    <h3 class="sec-h" style="font-size:19px">보고 나서가 더 남습니다.</h3>
+    <p class="sec-p">티켓을 찍어 올리면 굿즈로 바꿔 드립니다.</p>
+    <div class="flow" id="flow"></div>
+  </section>
+
+  <!-- 연말 + 코어 -->
+  <section>
+    <div class="gift">
+      <b>12월 18일, 크리스마스 직전입니다.</b>
+      <p>올해 마지막 영화로 딱 좋습니다. 같이 볼 사람에게 예매권을 선물로 보낼 수 있습니다.
+         궁합 결과와 함께 보내면 거절하기 어렵습니다.</p>
+    </div>
+
+    <div class="core">
+      <div class="k">FOR THOSE WHO WANT MORE</div>
+      <b>여기서 만족이 안 되신다면.</b>
+      <p>시리즈를 전부 챙겨 본 분들을 위한 공간이 따로 있습니다.
+         입단 시험이 있고, 등급이 있고, 매일 신호를 찾아야 합니다. 쉽지 않습니다.</p>
+      <a href="tva-tracker.html">시간선 감시 콘솔 진입 ▸</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <b>WE-AR PRODUCTION TECHNOLOGY</b> — 〈어벤져스: 둠스데이〉 통합 캠페인 제안용 인터랙티브 프로토타입<br>
+    본 페이지는 제안 설명을 위한 데모이며 마블 스튜디오 · 월트디즈니컴퍼니의 공식 서비스가 아닙니다.<br>
+    실제 구축 시 IP 승인과 저작권 검토가 선행되어야 하며, 극장 특전 · 편의점 콜라보는 배급사 및 제휴사 협의 사항입니다.
+  </div>
+</footer>
+
+<script>
+/* ============================ DATA ============================ */
+const RELEASE = new Date("2026-12-18T00:00:00+09:00");
+
+const TEAMS = {
+  "616":   {id:"616",   name:"어벤져스",   code:"EARTH-616",   hex:"#C1571F",
+            line:"무너진 뒤에도 다시 모이는 쪽입니다. 책임을 먼저 생각하고, 결국 남아서 수습합니다."},
+  "10005": {id:"10005", name:"엑스맨",     code:"EARTH-10005", hex:"#8C2A12",
+            line:"세상이 두려워하는 쪽입니다. 이해를 구하지 않고, 같은 처지를 먼저 알아봅니다."},
+  "828":   {id:"828",   name:"판타스틱 4", code:"EARTH-828",   hex:"#B8912F",
+            line:"먼저 발을 딛는 쪽입니다. 미지를 두려워하지 않고, 끝까지 같이 갑니다."},
+};
+const ORDER = ["616","10005","828"];
+
+const QUESTIONS = [
+  { q:"눈앞에서 뭔가 크게 무너지고 있습니다.\n먼저 하는 일은?",
+    o:[["남아 있는 사람부터 대피시킨다","616"],
+       ["왜 무너지는지 원인을 본다","828"],
+       ["나랑 비슷한 사람이 있나 찾는다","10005"]] },
+  { q:"당신이 가진 것을\n사람들이 부담스러워한다면?",
+    o:[["책임지고 증명해 보인다","616"],
+       ["더 쓸모 있게 바꿔 본다","828"],
+       ["굳이 이해를 구하지 않는다","10005"]] },
+  { q:"열려서는 안 될 문이 열렸습니다.",
+    o:[["누가 다치기 전에 닫는다","616"],
+       ["일단 들어가 본다","828"],
+       ["저 너머에도 나 같은 게 있는지 본다","10005"]] },
+];
+
+/* 9칸 궁합 매트릭스 */
+const MATRIX = {
+  "616-616":     ["같은 편입니다.", "어차피 같이 보게 됩니다.\n예매만 하면 됩니다."],
+  "616-10005":   ["원래 싸우던 사이입니다.", "이번엔 같은 편입니다.\n그래서 더 봐야 합니다."],
+  "616-828":     ["한쪽은 지키고,\n한쪽은 떠납니다.", "방향이 다를 뿐 목적지는 같습니다.\n같이 가도 됩니다."],
+  "10005-616":   ["원래 싸우던 사이입니다.", "이번엔 같은 편입니다.\n그래서 더 봐야 합니다."],
+  "10005-10005": ["세상이 둘 다 두려워합니다.", "서로만 압니다.\n둘이서 보러 가세요."],
+  "10005-828":   ["아무도 안 알아줍니다.", "둘이라도 압니다.\n그거면 충분합니다."],
+  "828-616":     ["한쪽은 지키고,\n한쪽은 떠납니다.", "방향이 다를 뿐 목적지는 같습니다.\n같이 가도 됩니다."],
+  "828-10005":   ["아무도 안 알아줍니다.", "둘이라도 압니다.\n그거면 충분합니다."],
+  "828-828":     ["가족입니다.", "설명이 필요 없습니다.\n그냥 같이 가면 됩니다."],
+};
+
+const BRIEF = [
+  ["01","지구가 여러 개 있습니다.","이 이야기에는 서로 다른 세 개의 세계가 나옵니다. 각각 다른 사람들이 살고 있고, 원래는 만날 일이 없었습니다."],
+  ["02","그 세계들이 섞였습니다.","한 팀이 자기 세계를 떠나 다른 세계로 넘어왔습니다. 그때부터 경계가 무너지기 시작합니다."],
+  ["03","막으려는 사람이 있습니다.","닥터 둠. 세 세계를 하나로 합치려 합니다. 이걸 막으려고 서로 모르던 사람들이 처음 한자리에 모입니다."],
+  ["04","그래서 볼 만합니다.","안 본 시리즈가 있어도 상관없습니다. 「원래 남남이던 사람들이 어쩔 수 없이 뭉친다」 — 이게 전부입니다."],
+];
+
+const FB = [
+  ["616","진한 쪽","콜드브루 · 다크초콜릿","묵직하고 쓴맛. 끝까지 남는 쪽."],
+  ["10005","센 쪽","에너지드링크 · 스파이시","강하고 자극적. 튀는 걸 겁내지 않는 쪽."],
+  ["828","밝은 쪽","소다 · 캐러멜팝콘","달고 경쾌함. 일단 즐기고 보는 쪽."],
+];
+
+const WEEKS = [
+  ["1주차","12.18 ~","어벤져스 아트카드","#C1571F"],
+  ["2주차","12.25 ~","엑스맨 아트카드","#8C2A12"],
+  ["3주차","01.01 ~","판타스틱 4 아트카드","#B8912F"],
+];
+
+const FLOW = ["티켓 촬영","여기에 올리기","교환권 받기","팝업 · 온라인 수령"];
+
+/* ============================ STATE ============================ */
+let step = 0, answers = [], me = null, you = null;
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+
+/* ============================ CHROME ============================ */
+(function mosaic(){
+  const box = $("#mosaic-top");
+  const cols = ["#C1571F","#8C2A12","#B8912F","#6E1E0A","#E08A1E"];
+  for(let i=0;i<16;i++){
+    const el = document.createElement("i");
+    el.style.background = cols[(i*3+1) % cols.length];
+    box.appendChild(el);
+  }
+})();
+
+function tickCd(){
+  const d = RELEASE - Date.now();
+  if(d <= 0){ $("#cd").textContent = "개봉"; return; }
+  $("#cd").textContent = `${Math.floor(d/864e5)}일 ${pad(Math.floor(d/36e5)%24)}:${pad(Math.floor(d/6e4)%60)}:${pad(Math.floor(d/1e3)%60)}`;
+}
+tickCd(); setInterval(tickCd, 1000);
+
+/* ---- 3분 요약 ---- */
+BRIEF.forEach(b=>{
+  const d = document.createElement("div");
+  d.className = "bcard";
+  d.innerHTML = `<div class="n">${b[0]}</div><div><b>${b[1]}</b><p>${b[2]}</p></div>`;
+  $("#brief").appendChild(d);
+});
+
+/* ---- F&B ---- */
+FB.forEach(f=>{
+  const t = TEAMS[f[0]];
+  const d = document.createElement("div");
+  d.className = "fbc";
+  d.innerHTML = `
+    <div class="bar" style="background:${t.hex}">${t.name}<span>${f[1]}</span></div>
+    <div class="in">
+      <div class="kv"><div class="k">제품</div><div class="v">${f[2]}</div></div>
+      <div class="kv"><div class="k">이런 사람</div><div class="v">${f[3]}</div></div>
+    </div>`;
+  $("#fb").appendChild(d);
+});
+
+/* ---- 특전 ---- */
+WEEKS.forEach(w=>{
+  const d = document.createElement("div");
+  d.className = "wk";
+  d.innerHTML = `<div class="t" style="background:${w[3]}"></div>
+    <div class="n">${w[0]}</div><div class="d">${w[1]}</div><div class="g" style="color:${w[3]}">${w[2]}</div>`;
+  $("#weeks").appendChild(d);
+});
+FLOW.forEach((f,i)=>{
+  const s = document.createElement("span");
+  s.className = "fstep" + (i === FLOW.length-1 ? " last" : "");
+  s.textContent = f;
+  $("#flow").appendChild(s);
+  if(i < FLOW.length-1){
+    const a = document.createElement("span");
+    a.className = "farrow"; a.textContent = "▸";
+    $("#flow").appendChild(a);
+  }
+});
+
+/* ============================ QUIZ ============================ */
+function renderQuiz(){
+  const q = QUESTIONS[step];
+  $("#qstep").textContent = `${step+1} / ${QUESTIONS.length}`;
+  $("#qbody").innerHTML = `<div class="qt">${q.q.replace(/\n/g,"<br>")}</div><div class="opts" id="opts"></div>`;
+  const wrap = $("#opts");
+  q.o.forEach(([label, team])=>{
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = label;
+    b.onclick = ()=>{
+      answers[step] = team;
+      if(step < QUESTIONS.length-1){ step++; renderQuiz(); }
+      else finish();
+    };
+    wrap.appendChild(b);
+  });
+  const p = $("#qprog"); p.innerHTML = "";
+  QUESTIONS.forEach((_,i)=>{
+    const i2 = document.createElement("i");
+    if(i <= step) i2.className = "on";
+    p.appendChild(i2);
+  });
+}
+
+function tally(list){
+  const t = {};
+  list.forEach(v => t[v] = (t[v]||0)+1);
+  return ORDER.slice().sort((a,b)=>(t[b]||0)-(t[a]||0))[0];
+}
+
+function finish(){
+  me = tally(answers);
+  $("#quiz").classList.add("hide");
+  renderResult();
+}
+
+/* ============================ RESULT ============================ */
+function renderResult(){
+  const t = TEAMS[me];
+  const box = $("#result");
+  box.classList.remove("hide");
+  box.classList.add("fin");
+  box.innerHTML = `
+    <div class="card">
+      <div class="top"><span>YOUR TEAM</span><span>2026.12.18</span></div>
+      <div class="body">
+        <div class="myteam">
+          <div class="tdot" style="background:${t.hex}"></div>
+          <div>
+            <div class="tname" style="color:${t.hex}">${t.name}</div>
+            <div class="tcode">${t.code}</div>
+          </div>
+        </div>
+        <p class="tline">${t.line}</p>
+
+        <div class="match">
+          <div class="mrow">
+            <span class="mtag">같이 볼 사람은 어느 팀인가요?</span>
+          </div>
+          <div class="mrow" id="pills"></div>
+          <div id="verdict"></div>
+        </div>
+
+        <div class="share">
+          <button class="btn sm" id="btn-share">결과 링크 복사</button>
+          <button class="btn sm ghost" id="btn-again">다시 하기</button>
+        </div>
+      </div>
+    </div>`;
+
+  const pills = $("#pills");
+  ORDER.forEach(id=>{
+    const o = TEAMS[id];
+    const b = document.createElement("button");
+    b.className = "pill" + (you === id ? " on" : "");
+    b.innerHTML = `<i style="background:${o.hex}"></i>${o.name}`;
+    b.onclick = ()=>{ you = id; renderResult(); };
+    pills.appendChild(b);
+  });
+
+  if(you){
+    const [head, tail] = MATRIX[`${me}-${you}`];
+    $("#verdict").innerHTML = `
+      <div class="verdict">
+        <div class="vk">${TEAMS[me].name} × ${TEAMS[you].name}</div>
+        <div class="vt">${head}</div>
+        <p style="margin:10px 0 0;font-size:14px;line-height:1.7;color:var(--ink2);white-space:pre-line">${tail}</p>
+      </div>`;
+  }
+
+  $("#btn-again").onclick = ()=>{
+    step = 0; answers = []; me = null; you = null;
+    history.replaceState(null, "", location.pathname);
+    box.classList.add("hide");
+    $("#quiz").classList.remove("hide");
+    renderQuiz();
+    $("#test").scrollIntoView();
+  };
+  $("#btn-share").onclick = ()=>{
+    const url = `${location.origin}${location.pathname}?me=${me}${you?`&you=${you}`:""}`;
+    const done = ()=>{ const b=$("#btn-share"); b.textContent="링크 복사 완료"; setTimeout(()=>b.textContent="결과 링크 복사",1800); };
+    if(navigator.clipboard && location.protocol !== "file:"){
+      navigator.clipboard.writeText(url).then(done).catch(()=>fallback(url,done));
+    } else fallback(url, done);
+  };
+}
+function fallback(url, cb){
+  const ta = document.createElement("textarea");
+  ta.value = url; ta.style.position="fixed"; ta.style.opacity="0";
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); cb(); }catch(e){ prompt("아래 링크를 복사하세요", url); }
+  ta.remove();
+}
+
+/* ============================ BOOT ============================ */
+(function boot(){
+  const p = new URLSearchParams(location.search);
+  const m = p.get("me"), y = p.get("you");
+  if(m && TEAMS[m]){
+    me = m; if(y && TEAMS[y]) you = y;
+    $("#quiz").classList.add("hide");
+    renderResult();
+  } else {
+    renderQuiz();
+  }
+})();
+</script>
