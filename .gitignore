@@ -14,3 +14,8 @@
 ~$*
 *.tmp
 node_modules/
+*.pptx
+*.pdf
+
+# 제안서 번들 HTML — PPTX/PDF와 동일하게 매체사 단가표가 포함되어 있어 제외
+WE-AR 어벤져스 둠스데이 통합 캠페인 제안서.html
