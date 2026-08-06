@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>TVA 서울지부 — 시간선 감시 콘솔</title>
+<title>TVA 서울지부 — 히어로 추적 화면</title>
 <style>
 /* =========================================================
    TVA DESIGN SYSTEM v1.0  ·  시간선 감시 콘솔 + 변종 추적
@@ -254,7 +254,7 @@ footer b{color:var(--dim);font-weight:600}
 <!-- ================= ONBOARDING ================= -->
 <div class="ov hide" id="onb">
   <div class="mod mesh">
-    <div class="strip">CONSCRIPTION NOTICE — 소집 명령<span class="r">TVA / SEOUL</span></div>
+    <div class="strip">요원 등록<span class="r">TVA / SEOUL</span></div>
     <div class="body" id="onb-body"></div>
     <div class="foot">
       <span class="sp" id="onb-step">STEP 1 / 3</span>
@@ -271,17 +271,17 @@ footer b{color:var(--dim);font-weight:600}
       <div class="seal" id="seal" title="TVA"><span class="wm" style="font-size:14px;letter-spacing:-1px">T<span class="v">V</span>A</span></div>
       <div>
         <div class="bt">TIME VARIANCE AUTHORITY</div>
-        <div class="bs">서울지부 · 시간선 감시 콘솔 v2.6</div>
+        <div class="bs">서울지부 · 히어로 추적 화면</div>
       </div>
     </div>
     <div class="hspace"></div>
     <div class="hstat">
-      <div class="stat"><div class="k">관측 대상</div><div class="v" id="s-total">00</div></div>
-      <div class="stat"><div class="k">시간선 이탈</div><div class="v bn" id="s-moved">00</div></div>
-      <div class="stat"><div class="k">내 기여도</div><div class="v gd" id="s-mine">0</div></div>
-      <div class="stat"><div class="k">수렴까지</div><div class="v am glow" id="s-cd">--</div></div>
+      <div class="stat"><div class="k">추적 인원</div><div class="v" id="s-total">00</div></div>
+      <div class="stat"><div class="k">지구 옮김</div><div class="v bn" id="s-moved">00</div></div>
+      <div class="stat"><div class="k">내 점수</div><div class="v gd" id="s-mine">0</div></div>
+      <div class="stat"><div class="k">개봉까지</div><div class="v am glow" id="s-cd">--</div></div>
       <div class="stat gauge">
-        <div class="k" id="decay-label" style="cursor:pointer">TEMPORAL DECAY</div>
+        <div class="k" id="decay-label" style="cursor:pointer">붕괴 진행률</div>
         <div class="v am glow" id="s-decay" style="font-size:15px">0.0%</div>
         <div class="gtrack"><div class="gfill" id="s-gauge" style="width:0%"></div></div>
       </div>
@@ -297,41 +297,42 @@ footer b{color:var(--dim);font-weight:600}
 
   <!-- BRIEFING -->
   <div class="card lead mesh">
-    <div class="strip">BRIEFING — 서울지부 상황 보고<span class="r" id="clr">CLEARANCE: PUBLIC</span></div>
+    <div class="strip">상황 보고<span class="r" id="clr">누구나 볼 수 있음</span></div>
     <div class="body">
-      <h1>붕괴는 막을 수 없습니다. 기록만이 남습니다.</h1>
-      <p>둠이 EARTH-828에 나타났다 라트베리아로 돌아갔습니다. 판타스틱 4는 원적을 떠나 616에 있습니다. 서울지부는 각 지구의 변종을 추적하며, 요원의 <b style="color:var(--amber-hi)">관측 보고</b>로
-         시간선 안정도를 유지합니다. 수렴을 지연시킬 수는 없습니다 — 다만 <b style="color:var(--amber-hi)">저항 기록</b>에 이름이 남을 뿐입니다.</p>
+      <h1>막을 수는 없습니다. 기록만 남습니다.</h1>
+      <p>둠이 EARTH-828에 나타났다 라트베리아로 돌아갔고, 판타스틱 4는 원래 지구를 떠나 616에 있습니다.
+         서울지부는 각 지구의 인물을 추적합니다. 여러분이 <b style="color:var(--amber-hi)">신고</b>할수록 우리 팀 순위가 올라갑니다.
+         12월 18일은 막을 수 없습니다 — 대신 그때까지 <b style="color:var(--amber-hi)">기록</b>에 이름을 남길 수 있습니다.</p>
     </div>
   </div>
 
   <!-- AGENT STATUS -->
   <div class="card mesh">
-    <div class="strip g">AGENT STATUS — 요원 현황<span class="r" id="agent-clr">—</span></div>
+    <div class="strip g">내 요원증<span class="r" id="agent-clr">—</span></div>
     <div class="agentbar">
       <div class="idcard" id="idcard" data-g="0">
         <div class="gu" id="idglow"></div>
-        <div class="cls">TVA FIELD AGENT · SEOUL</div>
+        <div class="cls">TVA 서울지부 요원</div>
         <div class="no" id="ag-no">No. —</div>
         <div class="gr" id="ag-grade">—</div>
         <div class="fc" id="ag-fac">—</div>
       </div>
       <div class="agentstats">
-        <div class="as"><div class="k">누적 관측 / OBSERVED</div><div class="v" id="ag-obs">0</div>
-          <div class="s" id="ag-obs-s">신호를 클릭해 보고하십시오</div></div>
-        <div class="as"><div class="k">기여도 / CONTRIBUTION</div><div class="v" style="color:var(--gold)" id="ag-pts">0</div>
+        <div class="as"><div class="k">신고한 횟수</div><div class="v" id="ag-obs">0</div>
+          <div class="s" id="ag-obs-s">지도에서 반짝이는 표시를 누르세요</div></div>
+        <div class="as"><div class="k">내 점수</div><div class="v" style="color:var(--gold)" id="ag-pts">0</div>
           <div class="s" id="ag-pts-s">다음 등급까지 —</div></div>
-        <div class="as"><div class="k">연속 접속 / STREAK</div><div class="v" style="color:var(--amber)" id="ag-str">0</div>
-          <div class="s" id="ag-str-s">끊기면 등급이 하락합니다</div></div>
-        <div class="as"><div class="k">현장 관측 / FIELD</div><div class="v" style="color:var(--burnt)" id="ag-fld">0 / 7</div>
-          <div class="s">옥외 매체 QR — 5배 가산</div></div>
+        <div class="as"><div class="k">연속 접속</div><div class="v" style="color:var(--amber)" id="ag-str">0</div>
+          <div class="s" id="ag-str-s">하루 빠지면 등급이 내려갑니다</div></div>
+        <div class="as"><div class="k">현장 코드</div><div class="v" style="color:var(--burnt)" id="ag-fld">0 / 7</div>
+          <div class="s">옥외 광고 QR — 점수 5배</div></div>
       </div>
     </div>
   </div>
 
   <!-- FACTIONS -->
   <div class="card mesh">
-    <div class="strip">FACTION STANDINGS — 진영별 시간선 안정도<span class="r" id="fac-ts">주간 정산 D-3</span></div>
+    <div class="strip">팀 순위 — 세 팀 중 우리 팀은<span class="r" id="fac-ts">이번 주 정산까지 3일</span></div>
     <div class="fac" id="fac"></div>
   </div>
 
@@ -339,24 +340,24 @@ footer b{color:var(--dim);font-weight:600}
     <!-- LEFT -->
     <div>
       <div class="card mesh">
-        <div class="strip">MULTIVERSE MAP — 실시간 좌표 · 변종 추적<span class="r" id="map-ts">--:--:--</span></div>
+        <div class="strip">지도 — 지금 누가 어디 있나<span class="r" id="map-ts">--:--:--</span></div>
         <svg id="map" viewBox="0 0 880 560" preserveAspectRatio="xMidYMid meet"></svg>
         <div class="legend" id="legend"></div>
         <div class="keyrow" id="keyrow"></div>
         <div class="demo">
-          <span class="lb">DEMO CONTROL</span>
-          <button class="dbtn" id="d-day">▸ 다음 날 (스트릭 +1)</button>
-          <button class="dbtn" id="d-skip">▸ 하루 결석 (스트릭 소실)</button>
-          <button class="dbtn" id="d-sig">▸ 신호 즉시 출현</button>
-          <button class="dbtn" id="d-reset">▸ 요원 기록 초기화</button>
+          <span class="lb">시연용 버튼</span>
+          <button class="dbtn" id="d-day">▸ 하루 지나가기</button>
+          <button class="dbtn" id="d-skip">▸ 하루 빠지기</button>
+          <button class="dbtn" id="d-sig">▸ 표시 바로 띄우기</button>
+          <button class="dbtn" id="d-reset">▸ 처음부터 다시</button>
         </div>
       </div>
 
       <div class="card mesh">
-        <div class="strip b">FIELD OBSERVATION — 현장 관측 코드<span class="r">×5 SCORE</span></div>
+        <div class="strip b">현장 코드 — 옥외 광고에서 얻은 코드<span class="r">점수 5배</span></div>
         <div class="fieldbox">
-          <div class="desc">이태원 · 한남 옥외 매체의 QR을 스캔하면 발급되는 코드입니다. 현장 관측은 일반 관측의 5배로 산정되며,
-            7개 지점을 모두 채우면 <b style="color:var(--gold)">완전 관측</b> 보너스가 부여됩니다.</div>
+          <div class="desc">이태원 · 한남의 옥외 광고에 있는 QR을 찍으면 코드가 나옵니다. 현장 코드는 점수가 5배입니다.
+            7곳을 모두 채우면 <b style="color:var(--gold)">추가 보너스</b>를 드립니다.</div>
           <div class="codein">
             <input id="code-in" placeholder="예: H240-01" maxlength="12">
             <button class="btn solid" id="code-go">보고</button>
@@ -366,8 +367,8 @@ footer b{color:var(--dim);font-weight:600}
       </div>
 
       <div class="card mesh">
-        <div class="strip">ACTIVITY LOG — 관측 기록<span class="r">AUTO-FEED</span></div>
-        <div class="loghead"><span>EVENT#</span><span>TIME</span><span>OBSERVATION</span></div>
+        <div class="strip">최근 기록<span class="r">자동 갱신</span></div>
+        <div class="loghead"><span>번호</span><span>시각</span><span>내용</span></div>
         <div class="log" id="log"></div>
       </div>
     </div>
@@ -375,23 +376,23 @@ footer b{color:var(--dim);font-weight:600}
     <!-- RIGHT -->
     <div>
       <div class="card mesh">
-        <div class="strip">ENCRYPTED FRAGMENT — 좌표 조각<span class="r" id="frag-n">0 / 4</span></div>
+        <div class="strip">숨은 단서<span class="r" id="frag-n">0 / 4</span></div>
         <div class="fieldbox">
-          <div class="desc">콘솔과 옥외 매체 곳곳에 좌표 조각이 숨겨져 있습니다. 4개를 모두 찾으면 해독이 완료되며,
-            <b style="color:var(--amber-hi)">소속 진영 전체</b>에 보너스가 적용됩니다.</div>
+          <div class="desc">이 화면과 옥외 광고 곳곳에 단서가 숨어 있습니다. 4개를 다 찾으면
+            <b style="color:var(--amber-hi)">우리 팀 전체</b>가 보너스를 받습니다.</div>
           <div class="frag" id="frag"></div>
         </div>
       </div>
 
       <div class="card mesh">
-        <div class="strip">VARIANT ROSTER — 관측 명단<span class="r" id="r-count">00 / 00</span></div>
+        <div class="strip">추적 중인 사람들<span class="r" id="r-count">00 / 00</span></div>
         <div class="filters" id="filters"></div>
         <div class="roster" id="roster"></div>
       </div>
 
       <div class="card mesh">
-        <div class="strip">VARIANT DOSSIER — 대상 상세<span class="r" id="d-id">—</span></div>
-        <div id="detail"><div class="empty">SELECT A VARIANT</div></div>
+        <div class="strip">상세 정보<span class="r" id="d-id">—</span></div>
+        <div id="detail"><div class="empty">왼쪽에서 한 명을 골라 주세요</div></div>
       </div>
     </div>
   </div>
@@ -403,14 +404,14 @@ footer b{color:var(--dim);font-weight:600}
      font-family:var(--mono);font-size:10.5px;letter-spacing:1.6px;color:var(--sub);transition:.15s"
      onmouseover="this.style.borderColor='var(--amber)';this.style.color='var(--amber)'"
      onmouseout="this.style.borderColor='var(--line2)';this.style.color='var(--sub)'">
-    ◂ 일반 안내 화면으로 — 시리즈를 잘 모르는 분은 이쪽입니다
+    ◂ 쉬운 안내 화면으로 — 마블을 잘 모르셔도 됩니다
   </a>
 </div>
 
 <footer>
   <b>WE-AR PRODUCTION TECHNOLOGY</b> — 〈어벤져스: 둠스데이〉 통합 캠페인 제안용 인터랙티브 프로토타입 · TVA Design System v1.0<br>
   본 페이지는 제안 설명을 위한 데모이며 마블 스튜디오 · 월트디즈니컴퍼니의 공식 서비스가 아닙니다. 실제 구축 시 IP 승인과 저작권 검토가 선행되어야 합니다.<br>
-  신호 출현 주기는 시연을 위해 가속되어 있습니다 (실 운영 시 1일 3~5회). 진영 점수 · 좌표 · 관측 기록은 연출을 위한 가상 데이터입니다.<br>
+  표시가 나타나는 주기는 시연을 위해 빠르게 해 뒀습니다 (실제 운영은 하루 3~5번). 팀 점수 · 위치 · 기록은 시연용으로 만든 가상 데이터입니다.<br>
   레퍼런스 구조: spideytracker.net · <b>개봉 2026.12.18</b>
 </footer>
 
@@ -421,29 +422,29 @@ const CAMPAIGN_START = new Date("2026-08-04T00:00:00+09:00");
 
 const UNIVERSES = {
   "616":   {id:"616",  code:"EARTH-616",   name:"어벤져스",   hex:"#FF9E2C", x:205, y:158, r:90,
-            desc:"현 MCU 주 시간선. 신성한 시간선(Sacred Timeline)의 기준축."},
+            desc:"지금까지 어벤져스가 활동해 온 지구입니다."},
   "828":   {id:"828",  code:"EARTH-828",   name:"판타스틱 4", hex:"#D4B25C", x:668, y:158, r:84,
-            desc:"레트로퓨처 분기. 우주 탐사 문명이 독자 발전한 시간선."},
+            desc:"판타스틱 4가 살던 지구. 우주 탐사가 앞선 세계입니다."},
   "10005": {id:"10005",code:"EARTH-10005", name:"엑스맨",     hex:"#C0451C", x:205, y:425, r:86,
-            desc:"돌연변이 분기. 폭스 유니버스 계열의 독립 시간선."},
+            desc:"엑스맨이 살던 지구. 돌연변이가 존재하는 세계입니다."},
   "DOOM":  {id:"DOOM", code:"LATVERIA",     name:"라트베리아", hex:"#8C1F0A", x:668, y:425, r:74,
-            desc:"둠의 본거지이자 현재 좌표. 세 시간선을 하나로 접합하는 작업이 이 지점에서 진행되는 것으로 판단된다."}
+            desc:"둠의 본거지이자 지금 있는 곳. 여기서 세 지구를 하나로 합치려 하고 있습니다."}
 };
 const FACTIONS = ["616","828","10005"];
 
 const STATUS = {
   stable:  {label:"안정",       en:"STABLE",  color:"#D4B25C"},
-  tracked: {label:"관측 중",    en:"TRACKED", color:"#FF9E2C"},
-  crossed: {label:"원적 이탈",  en:"CROSSED", color:"#FFEDAC"},
-  lost:    {label:"신호 소실",  en:"LOST",    color:"#8A6A44"},
-  hostile: {label:"적대 개체",  en:"HOSTILE", color:"#C1571F"}
+  tracked: {label:"추적 중",  en:"TRACKED", color:"#FF9E2C"},
+  crossed: {label:"지구 옮김", en:"CROSSED", color:"#FFEDAC"},
+  lost:    {label:"연락 끊김", en:"LOST",    color:"#8A6A44"},
+  hostile: {label:"적",       en:"HOSTILE", color:"#C1571F"}
 };
 
 /* 관측 신뢰도 — 공개 영상으로 확인된 것과 추정을 구분한다 */
 const CONF = {
   confirmed: {label:"확인", en:"CONFIRMED", color:"#FFEDAC", mark:"◆"},
   inferred:  {label:"추정", en:"INFERRED",  color:"#A85F14", mark:"◇"},
-  unknown:   {label:"미확인", en:"UNKNOWN", color:"#8A6A44", mark:"○"}
+  unknown:   {label:"모름", en:"UNKNOWN", color:"#8A6A44", mark:"○"}
 };
 
 /* origin = 원적 지구 / at = 현재 관측 지구 / conf = 관측 신뢰도 / src = 관측 근거
@@ -452,64 +453,64 @@ const HEROES = [
   /* ---- EARTH-616 원적 ---- */
   {n:"토르",a:"THOR ODINSON",actor:"크리스 헴스워스",origin:"616",at:"616",s:"stable",sig:92,
    conf:"inferred", src:"〈둠스데이〉 예고편 — 토르 테마",
-   note:"아스가르드 잔존 세력을 규합 중. 예고편에서 등장이 확인되었으나 정확한 좌표는 특정되지 않음."},
+   note:"아스가르드 사람들을 다시 모으는 중입니다. 예고편에 나온 건 확실하지만, 정확히 어디 있는지는 아직 모릅니다."},
   {n:"샘 윌슨",a:"CAPTAIN AMERICA",actor:"안소니 마키",origin:"616",at:"616",s:"tracked",sig:88,
    conf:"inferred", src:"〈둠스데이〉 예고편 — 샘 윌슨 테마",
-   note:"뉴 어벤져스 소집 신호를 발신. 지구 간 통신 채널을 개설하려는 시도가 관측됨."},
+   note:"새 어벤져스를 모으는 신호를 보내고 있습니다. 다른 지구와 연락할 방법을 찾는 중으로 보입니다."},
   {n:"스티브 로저스",a:"STEVE ROGERS",actor:"크리스 에반스",origin:"616",at:"616",s:"tracked",sig:71,
    conf:"inferred", src:"〈둠스데이〉 예고편 — 스티브 로저스 테마",
-   note:"예고편 테마로 등장이 공개되었으나, 어떤 시점·어떤 형태로 합류하는지는 미공개."},
+   note:"예고편에 나온 건 확인됐지만, 언제 어떻게 합류하는지는 아직 안 나왔습니다."},
   {n:"스콧 랭",a:"ANT-MAN",actor:"폴 러드",origin:"616",at:"616",s:"tracked",sig:74,
    conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
-   note:"양자 영역 경유 이동 이력 보유. 시간선 간 이동에 대한 내성이 있는 것으로 분류."},
+   note:"예전에도 지구를 넘나든 적이 있습니다. 이런 이동을 잘 버티는 편입니다."},
   {n:"슈리",a:"SHURI",actor:"레티티아 라이트",origin:"616",at:"616",s:"stable",sig:90,
    conf:"inferred", src:"〈둠스데이〉 예고편 — 와칸다 테마",
-   note:"와칸다 방어 체계를 시간선 간섭 대응용으로 개조 중. 좌표 안정."},
+   note:"와칸다 방어 시스템을 이번 일에 맞게 고치는 중입니다. 위치는 안정적입니다."},
   {n:"버키 반스",a:"WINTER SOLDIER",actor:"세바스찬 스탠",origin:"616",at:"616",s:"tracked",sig:76,
    conf:"inferred", src:"〈둠스데이〉 예고편 — 뉴 어벤져스 테마",
-   note:"뉴 어벤져스 소속으로 재편. 이동 경로가 불규칙해 상시 추적 대상."},
+   note:"새 어벤져스에 합류했습니다. 움직임이 불규칙해서 계속 지켜보는 중입니다."},
 
   /* ---- EARTH-828 원적 · 전원 616으로 이동 확인 ---- */
   {n:"리드 리처즈",a:"MISTER FANTASTIC",actor:"페드로 파스칼",origin:"828",at:"616",s:"crossed",sig:95,
    conf:"confirmed", src:"〈썬더볼츠*〉 쿠키 영상 — 616 진입 확인",
-   note:"원적 이탈 확인. 828 지구를 떠나 616 시간선으로 진입. 다중우주 항행 수단을 독자 확보한 것으로 판단된다."},
+   note:"원래 지구를 떠난 게 확인됐습니다. 828을 떠나 616으로 넘어왔고, 지구를 오갈 수단을 직접 만든 것으로 보입니다."},
   {n:"수 스톰",a:"INVISIBLE WOMAN",actor:"바네사 커비",origin:"828",at:"616",s:"crossed",sig:93,
    conf:"confirmed", src:"〈썬더볼츠*〉 쿠키 영상 — 616 진입 확인",
-   note:"원적 이탈 확인. 개별 이탈이 아닌 팀 단위의 계획된 항행으로 분류한다."},
+   note:"원래 지구를 떠난 게 확인됐습니다. 혼자가 아니라 팀 전체가 계획하고 움직였습니다."},
   {n:"자니 스톰",a:"HUMAN TORCH",actor:"조셉 퀸",origin:"828",at:"616",s:"crossed",sig:91,
    conf:"confirmed", src:"〈썬더볼츠*〉 쿠키 영상 — 616 진입 확인",
-   note:"원적 이탈 확인. 열 신호가 과도해 616 진입 직후 좌표가 즉시 특정되었다."},
+   note:"원래 지구를 떠난 게 확인됐습니다. 열이 워낙 강해서 616에 오자마자 위치가 바로 잡혔습니다."},
   {n:"벤 그림",a:"THE THING",actor:"에본 모스바크락",origin:"828",at:"616",s:"crossed",sig:90,
    conf:"confirmed", src:"〈썬더볼츠*〉 쿠키 영상 — 616 진입 확인",
-   note:"원적 이탈 확인. 판타스틱 4 전원이 616으로 넘어왔다. 828 지구에 잔류 인원은 없다."},
+   note:"원래 지구를 떠난 게 확인됐습니다. 판타스틱 4 네 명이 전부 616으로 넘어왔고, 828에는 아무도 안 남았습니다."},
 
   /* ---- EARTH-10005 원적 ---- */
   {n:"찰스 자비에",a:"PROFESSOR X",actor:"패트릭 스튜어트",origin:"10005",at:"10005",s:"tracked",sig:86,
    conf:"inferred", src:"〈둠스데이〉 예고편 — 프로페서 X · 매그니토 테마",
-   note:"세 시간선 전역에서 정신 감응 신호가 동시 검출. 단일 좌표로 특정되지 않는 특이 개체."},
+   note:"세 지구 모두에서 정신 감응 신호가 동시에 잡힙니다. 한 곳으로 위치를 좁힐 수 없는 특이한 경우입니다."},
   {n:"매그니토",a:"MAGNETO",actor:"이안 맥켈런",origin:"10005",at:"10005",s:"tracked",sig:79,
    conf:"inferred", src:"〈둠스데이〉 예고편 — 프로페서 X · 매그니토 테마",
-   note:"자기장 교란으로 인근 관측 장비가 반복 오작동. 관측 신뢰도 하락 구간 존재."},
+   note:"자기장 때문에 주변 장비가 자꾸 오작동합니다. 그래서 정보가 부정확한 구간이 있습니다."},
   {n:"미스틱",a:"MYSTIQUE",actor:"레베카 로메인",origin:"10005",at:"10005",s:"tracked",sig:34,
    conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
-   note:"형태 변경 능력으로 신원 식별 실패. 원적 지구 내 위치 추정만 가능."},
+   note:"모습을 바꿀 수 있어서 본인 확인이 안 됩니다. 원래 지구 안에 있다는 것만 짐작할 수 있습니다."},
   {n:"나이트크롤러",a:"NIGHTCRAWLER",actor:"알란 커밍",origin:"10005",at:"10005",s:"tracked",sig:48,
    conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
-   note:"순간이동 특성상 좌표가 초 단위로 갱신. 관측 기록이 단속적으로 남음."},
+   note:"순간이동을 해서 위치가 몇 초마다 바뀝니다. 기록이 띄엄띄엄 남습니다."},
   {n:"사이클롭스",a:"CYCLOPS",actor:"제임스 마스든",origin:"10005",at:"10005",s:"stable",sig:87,
    conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
-   note:"엑스맨 잔존 인원을 재편 중. 원적 지구 방어선을 유지."},
+   note:"남은 엑스맨을 다시 모으는 중입니다. 원래 지구를 지키고 있습니다."},
   {n:"비스트",a:"BEAST",actor:"켈시 그래머",origin:"10005",at:"10005",s:"stable",sig:84,
    conf:"inferred", src:"〈둠스데이〉 캐스팅 발표",
-   note:"시간선 붕괴 속도를 자체 산출. TVA 추정치와 오차 3% 이내로 일치."},
+   note:"붕괴 속도를 직접 계산하고 있습니다. TVA 예측과 3% 안쪽으로 맞아떨어집니다."},
 
   /* ---- 수렴점 ---- */
   {n:"닥터 둠",a:"DOCTOR DOOM",actor:"로버트 다우니 주니어",origin:"DOOM",at:"DOOM",via:"828",s:"hostile",sig:100,
    conf:"confirmed", src:"〈판타스틱 4: 새로운 출발〉 쿠키 영상 — EARTH-828 출현 후 귀환",
-   note:"EARTH-828에 출현한 뒤 라트베리아로 귀환했다. 현재 좌표에서 수렴 작업을 진행 중. 접근 금지."},
-  {n:"미확인 변종",a:"UNKNOWN VARIANT",actor:"—",origin:"DOOM",at:"DOOM",s:"lost",sig:12,
+   note:"EARTH-828에 나타났다가 라트베리아로 돌아갔습니다. 거기서 세 지구를 하나로 합치는 작업을 하고 있습니다. 접근 금지."},
+  {n:"정체불명",a:"UNKNOWN",actor:"—",origin:"DOOM",at:"DOOM",s:"lost",sig:12,
    conf:"unknown", src:"근거 없음",
-   note:"신호 패턴이 기존 데이터베이스와 일치하지 않음. 분류 보류."}
+   note:"기존 자료와 맞는 게 하나도 없습니다. 누구인지 아직 모릅니다."}
 ];
 
 const GRADES = [
@@ -530,10 +531,10 @@ const FIELD_CODES = {
 };
 
 const FRAGMENTS = [
-  {id:"F1", label:"Σ", hint:"TVA 인장"},
-  {id:"F2", label:"Δ", hint:"시스템 클럭"},
-  {id:"F3", label:"Ω", hint:"수렴점 코어"},
-  {id:"F4", label:"Ψ", hint:"붕괴율 레이블"},
+  {id:"F1", label:"Σ", hint:"왼쪽 위 TVA 도장"},
+  {id:"F2", label:"Δ", hint:"화면 위쪽 시계"},
+  {id:"F3", label:"Ω", hint:"라트베리아 중심"},
+  {id:"F4", label:"Ψ", hint:"붕괴 진행률 글자"},
 ];
 
 const QUESTIONS = [
@@ -596,8 +597,8 @@ function renderOnb(){
     next.textContent = onbStep === QUESTIONS.length-1 ? "배정 ▸" : "NEXT ▸";
     next.disabled = onbAns[onbStep] === undefined;
     body.innerHTML = `
-      <h2>성향 판정</h2>
-      <p>서울지부는 요원을 적합한 시간선에 배정합니다. 세 개의 질문에 답하십시오.</p>
+      <h2>어느 팀인지 확인합니다</h2>
+      <p>세 개만 답하면 어느 팀인지 알 수 있습니다. 가입도 로그인도 없습니다.</p>
       <div class="q"><div class="qt">${q.q}</div><div class="opts" id="opts"></div></div>`;
     const wrap = $("#opts");
     q.o.forEach(([label, fac], i)=>{
@@ -613,22 +614,22 @@ function renderOnb(){
     const fac = Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
     G = newAgent(fac); save();
     const u = UNIVERSES[fac];
-    step.textContent = "ASSIGNMENT COMPLETE";
-    next.textContent = "콘솔 진입 ▸"; next.disabled = false;
+    step.textContent = "배정 완료";
+    next.textContent = "시작하기 ▸"; next.disabled = false;
     body.innerHTML = `
       <h2 style="color:${u.hex}">${u.code} 배정</h2>
-      <p>당신은 <b style="color:${u.hex}">${u.name}</b> 시간선 소속 요원으로 소집되었습니다.<br>${u.desc}</p>
+      <p>당신은 <b style="color:${u.hex}">${u.name}</b> 팀에 배정되었습니다.<br>${u.desc}</p>
       <div style="border:1px solid var(--line2);background:#160C05;padding:16px;margin-top:4px">
-        <div class="mono" style="font-size:8.5px;letter-spacing:1.6px;color:var(--dim)">AGENT NUMBER</div>
+        <div class="mono" style="font-size:8.5px;letter-spacing:1.6px;color:var(--dim)">요원 번호</div>
         <div class="mono glow" style="font-size:30px;font-weight:700;color:var(--amber);margin-top:6px">No. ${G.no}</div>
         <div style="font-size:11.5px;color:var(--sub);margin-top:10px;line-height:1.6">
-          이 번호는 변경되지 않습니다. 관측 보고를 누적해 등급을 올리면 요원증의 형태가 바뀝니다.</div>
+          이 번호는 바뀌지 않습니다. 신고를 쌓아 등급을 올리면 요원증 모양이 달라집니다.</div>
       </div>`;
   }
 }
 $("#onb-next").onclick = ()=>{
   if(onbStep < QUESTIONS.length){ onbStep++; renderOnb(); }
-  else { $("#onb").classList.add("hide"); boot(); toast("소집 완료", `No. ${G.no} · 관측을 시작하십시오`); }
+  else { $("#onb").classList.add("hide"); boot(); toast("배정 완료", `No. ${G.no} · 이제 시작입니다`); }
 };
 
 /* ============================ STREAK ============================ */
@@ -638,12 +639,12 @@ function checkStreak(){
   if(G.lastDay === t) return;
   const last = new Date(G.lastDay), now = new Date(t);
   const gap = Math.round((now - last)/864e5);
-  if(gap === 1){ G.streak++; toast("일일 브리핑", `연속 접속 ${G.streak}일 · 기여도 +10`); G.pts += 10; }
+  if(gap === 1){ G.streak++; toast("오늘도 접속", `연속 ${G.streak}일 · 점수 +10`); G.pts += 10; }
   else if(gap > 1){
     const before = gradeOf(G.pts).g;
     G.streak = 1; G.pts = Math.max(0, Math.round(G.pts*0.85));
     const after = gradeOf(G.pts).g;
-    toast("접속 단절", after < before ? "스트릭 소실 · 등급이 하락했습니다" : "스트릭 소실 · 기여도 15% 감소", "warn");
+    toast("연속 접속 끊김", after < before ? "등급이 내려갔습니다" : "점수가 15% 줄었습니다", "warn");
   }
   G.lastDay = t; save();
 }
@@ -656,7 +657,7 @@ function award(pts, label, kind){
   save(); renderAgent(); renderFactions();
   if(after > before){
     const g = GRADES[after];
-    toast("등급 상승", `${g.ko} (${g.en}) — 요원증이 갱신되었습니다`, "gold");
+    toast("등급 올라감", `${g.ko} — 요원증이 바뀌었습니다`, "gold");
   }
   pushLog(label, kind || "me");
 }
@@ -679,18 +680,18 @@ function spawnSignal(){
     born: Date.now(), life: 16000 + Math.random()*8000,
     val: mine ? 14 : 8, mine
   });
-  pushLog(`${u.code}에 <b>미분류 신호</b> 출현 — 관측 보고 대기`, "");
+  pushLog(`${u.code}에 <b>새 표시</b> 등장 — 신고를 기다립니다`, "");
 }
 function claimSignal(s){
   signals = signals.filter(x => x.id !== s.id);
   const u = UNIVERSES[s.uni];
-  award(s.val, `<b>관측 보고</b> 접수 — ${u.code} · 기여도 +${s.val}`);
-  toast("관측 보고", `${u.code} · +${s.val}`);
+  award(s.val, `<b>신고 접수</b> — ${u.code} · 점수 +${s.val}`);
+  toast("신고 완료", `${u.code} · +${s.val}`);
 }
 function expireSignals(){
   const now = Date.now();
   const gone = signals.filter(s => now - s.born > s.life);
-  gone.forEach(s => pushLog(`${UNIVERSES[s.uni].code} 신호 소실 — 보고되지 않음`, "miss"));
+  gone.forEach(s => pushLog(`${UNIVERSES[s.uni].code} 표시가 사라짐 — 신고 못 함`, "miss"));
   if(gone.length) signals = signals.filter(s => now - s.born <= s.life);
 }
 
@@ -701,15 +702,15 @@ function submitCode(){
   if(!raw) return;
   $("#code-in").value = "";
   const f = FIELD_CODES[raw];
-  if(!f){ toast("코드 오류", "등록되지 않은 관측 코드입니다", "warn"); return; }
-  if(G.field.includes(raw)){ toast("중복 보고", `${f.n} — 이미 보고된 지점입니다`, "warn"); return; }
+  if(!f){ toast("코드 오류", "없는 코드입니다", "warn"); return; }
+  if(G.field.includes(raw)){ toast("이미 등록됨", `${f.n} — 이미 입력한 곳입니다`, "warn"); return; }
   G.field.push(raw);
-  award(f.p, `<b>현장 관측</b> — ${f.n} · 기여도 +${f.p}`);
-  toast("현장 관측", `${f.n} · +${f.p}`, "gold");
+  award(f.p, `<b>현장 코드</b> — ${f.n} · 점수 +${f.p}`);
+  toast("현장 코드 확인", `${f.n} · +${f.p}`, "gold");
   if(G.field.length === Object.keys(FIELD_CODES).length){
     G.pts += 200; save(); renderAgent(); renderFactions();
-    pushLog(`<b>완전 관측 달성</b> — 이태원 전 구간 7지점 · 보너스 +200`, "me");
-    toast("완전 관측", "이태원 1.5km 전 구간 달성 · +200", "gold");
+    pushLog(`<b>7곳 전부 완료</b> — 이태원 전 구간 · 보너스 +200`, "me");
+    toast("7곳 전부 완료", "이태원 1.5km 전 구간 달성 · +200", "gold");
   }
   renderCodes();
 }
@@ -719,13 +720,13 @@ function findFragment(id){
   if(!G || G.frags.includes(id)) return;
   G.frags.push(id); G.pts += 30; save();
   const f = FRAGMENTS.find(x=>x.id===id);
-  toast("좌표 조각 발견", `${f.label} — ${f.hint} · 기여도 +30`, "gold");
-  pushLog(`<b>좌표 조각 ${f.label}</b> 발견 — ${G.frags.length} / 4`, "me");
+  toast("숨은 단서 발견", `${f.label} — ${f.hint} · 점수 +30`, "gold");
+  pushLog(`<b>숨은 단서 ${f.label}</b> 발견 — ${G.frags.length} / 4`, "me");
   renderAgent(); renderFrags(); renderFactions();
   if(G.frags.length === FRAGMENTS.length){
     G.pts += 150; save(); renderAgent(); renderFactions();
-    toast("해독 완료", "좌표 해독 성공 · 진영 전체 보너스 +150", "gold");
-    pushLog(`<b>좌표 해독 완료</b> — ${UNIVERSES[G.fac].code} 진영 전체 보너스`, "me");
+    toast("단서 완성", "4개를 다 모았습니다 · 팀 전체 보너스 +150", "gold");
+    pushLog(`<b>단서 4개 완성</b> — ${UNIVERSES[G.fac].code} 팀 전체에 보너스`, "me");
   }
 }
 
@@ -753,11 +754,11 @@ function renderFactions(){
       <div class="top">
         <span class="nm" style="color:${u.hex}">${u.name}</span>
         <span class="cd">${u.code}</span>
-        <span class="rk">${rank}위${me?" · 내 진영":""}</span>
+        <span class="rk">${rank}위${me?" · 우리 팀":""}</span>
       </div>
       <div class="pct" style="color:${u.hex}">${pct.toFixed(1)}<span style="font-size:12px">%</span></div>
       <div class="tr"><div class="fl" style="width:${pct}%;background:${u.hex};box-shadow:0 0 10px ${u.hex}88"></div></div>
-      <div class="mine">${me && G ? `내 기여 ${G.pts.toLocaleString()} / 진영 ${sc.toLocaleString()}` : `안정도 ${sc.toLocaleString()}`}</div>`;
+      <div class="mine">${me && G ? `내 점수 ${G.pts.toLocaleString()} / 팀 ${sc.toLocaleString()}` : `팀 점수 ${sc.toLocaleString()}`}</div>`;
     box.appendChild(d);
   });
 }
@@ -781,7 +782,7 @@ function renderAgent(){
   $("#s-mine").textContent = G.pts.toLocaleString();
   $("#agent-clr").textContent = `CLEARANCE ${gr.g+1} · ${gr.en}`;
   $("#clr").textContent = `AGENT No.${G.no} · ${gr.ko}`;
-  $("#ag-obs-s").textContent = G.obs ? "관측 보고 누적" : "신호를 클릭해 보고하십시오";
+  $("#ag-obs-s").textContent = G.obs ? "지금까지 신고한 횟수" : "지도에서 반짝이는 표시를 누르세요";
 }
 function renderCodes(){
   const box = $("#codes"); box.innerHTML = "";
@@ -821,7 +822,7 @@ function tickHeader(){
   const diff = RELEASE - Date.now();
   $("#s-cd").textContent = diff>0
     ? `${Math.floor(diff/864e5)}D ${pad(Math.floor(diff/36e5)%24)}:${pad(Math.floor(diff/6e4)%60)}:${pad(Math.floor(diff/1e3)%60)}`
-    : "수렴 완료";
+    : "개봉";
   const dp = decayPct();
   $("#s-decay").textContent = dp.toFixed(1)+"%";
   $("#s-gauge").style.width = dp+"%";
@@ -894,16 +895,16 @@ function drawMap(t){
     const c1=el("text",{x:u.x,y:u.y-u.r-27,"text-anchor":"middle",class:"uni-code",fill:u.hex,opacity:op});
     c1.textContent=u.code; svg.appendChild(c1);
     const c2=el("text",{x:u.x,y:u.y-u.r-10,"text-anchor":"middle",class:"uni-name",opacity:op});
-    c2.textContent=u.name + (mine ? "  ◂ 내 진영" : ""); svg.appendChild(c2);
+    c2.textContent=u.name + (mine ? "  ◂ 우리 팀" : ""); svg.appendChild(c2);
     const here = HEROES.filter(h=>h.at===u.id);
     const cnt = here.length;
     const seized = here.some(h=>h.s==="hostile");          // 적대 개체 점거
     const allies = here.filter(h=>h.s!=="hostile" && h.s!=="lost").length;
     let stateTxt, stateCol;
-    if(seized){ stateTxt = "COMPROMISED — 둠 점령"; stateCol = "#C1571F"; }
-    else if(cnt===0){ stateTxt = "EVACUATED — 잔류 없음"; stateCol = "#C1571F"; }
-    else if(allies===0){ stateTxt = "NO CONTACT — 교신 두절"; stateCol = "#A85F14"; }
-    else { stateTxt = `OBSERVED ${pad(cnt)}`; stateCol = "#8A6A44"; }
+    if(seized){ stateTxt = "둠이 점령한 지구"; stateCol = "#C1571F"; }
+    else if(cnt===0){ stateTxt = "아무도 남지 않음"; stateCol = "#C1571F"; }
+    else if(allies===0){ stateTxt = "연락이 끊긴 지구"; stateCol = "#A85F14"; }
+    else { stateTxt = `${pad(cnt)}명 확인`; stateCol = "#8A6A44"; }
     const c3=el("text",{x:u.x,y:u.y+u.r+19,"text-anchor":"middle",class:"uni-cnt",fill:stateCol,opacity:op});
     c3.textContent = stateTxt; svg.appendChild(c3);
     /* 점령 · 공동 상태 링 */
@@ -934,7 +935,7 @@ function drawMap(t){
         const mid = { x:(v.x+p.x)/2, y:(v.y+p.y)/2 - 16 };
         const lb = el("text",{x:mid.x,y:mid.y,"text-anchor":"middle",
           style:"font-family:var(--mono);font-size:8px;letter-spacing:1px;fill:#C1571F"});
-        lb.textContent = "출현 후 귀환";
+        lb.textContent = "왔다가 돌아감";
         g.appendChild(lb);
       }
       if(isSel){
@@ -947,7 +948,7 @@ function drawMap(t){
         stroke:"#090502","stroke-width":"1.6"});
       c.style.filter = `drop-shadow(0 0 ${isSel?10:6}px ${st.color})`;
       c.addEventListener("click",()=>select(h));
-      const ttl=el("title"); ttl.textContent=`${h.n} — ${st.label} / SIG ${h.sig}%`;
+      const ttl=el("title"); ttl.textContent=`${h.n} — ${st.label} / 정확도 ${h.sig}%`;
       c.appendChild(ttl); g.appendChild(c);
       if(isSel){
         const tx=el("text",{x:p.x,y:p.y-19,"text-anchor":"middle",
@@ -984,7 +985,7 @@ function drawMap(t){
     const hit = el("circle",{cx:s.x,cy:s.y,r:20,fill:"transparent"});
     hit.style.cursor="pointer";
     hit.addEventListener("click",()=>claimSignal(s));
-    const ttl=el("title"); ttl.textContent=`미분류 신호 — 관측 보고 (+${s.val})`;
+    const ttl=el("title"); ttl.textContent=`아직 확인 안 된 인물 — 누르면 신고 (+${s.val})`;
     hit.appendChild(ttl);
     g.appendChild(hit);
     const lb = el("text",{x:s.x,y:s.y-20,"text-anchor":"middle",
@@ -1014,24 +1015,24 @@ function buildFilters(){
     b.className="chip"+(active?" on":"")+(warn?" warn":"");
     b.textContent=label; b.onclick=fn; f.appendChild(b);
   };
-  mk("전체 지구",filterU==="ALL",false,()=>{filterU="ALL";buildFilters();buildRoster();});
+  mk("모든 지구",filterU==="ALL",false,()=>{filterU="ALL";buildFilters();buildRoster();});
   Object.values(UNIVERSES).forEach(u=>
     mk(u.name,filterU===u.id,u.id==="DOOM",()=>{filterU=u.id;buildFilters();buildRoster();}));
   const sep=document.createElement("span");
   sep.style.cssText="width:1px;background:var(--line2);margin:0 3px"; f.appendChild(sep);
-  mk("전체 상태",filterS==="ALL",false,()=>{filterS="ALL";buildFilters();buildRoster();});
-  mk("원적 이탈",filterS==="MOVED",false,()=>{filterS="MOVED";buildFilters();buildRoster();});
+  mk("모든 상태",filterS==="ALL",false,()=>{filterS="ALL";buildFilters();buildRoster();});
+  mk("지구 옮긴 사람",filterS==="MOVED",false,()=>{filterS="MOVED";buildFilters();buildRoster();});
   Object.entries(STATUS).forEach(([k,v])=>
     mk(v.label,filterS===k,k==="hostile",()=>{filterS=k;buildFilters();buildRoster();}));
   const sep2=document.createElement("span");
   sep2.style.cssText="width:1px;background:var(--line2);margin:0 3px"; f.appendChild(sep2);
-  mk("전체 근거",filterC==="ALL",false,()=>{filterC="ALL";buildFilters();buildRoster();});
+  mk("모든 근거",filterC==="ALL",false,()=>{filterC="ALL";buildFilters();buildRoster();});
   Object.entries(CONF).forEach(([k,v])=>
     mk(v.mark+" "+v.label,filterC===k,false,()=>{filterC=k;buildFilters();buildRoster();}));
   const s=document.createElement("div"); s.className="srch";
   s.innerHTML=`<span class="mono" style="color:var(--amber-dim);font-size:10px">⌕</span>`;
   const inp=document.createElement("input");
-  inp.placeholder="SEARCH — 이름 · 배우"; inp.value=query;
+  inp.placeholder="이름이나 배우 검색"; inp.value=query;
   inp.oninput=e=>{query=e.target.value;buildRoster();};
   s.appendChild(inp); f.appendChild(s);
 }
@@ -1039,7 +1040,7 @@ function buildRoster(){
   const box=$("#roster"), list=HEROES.filter(passes);
   $("#r-count").textContent=`${pad(list.length)} / ${pad(HEROES.length)}`;
   box.innerHTML="";
-  if(!list.length){ box.innerHTML=`<div class="empty">NO MATCHING VARIANT</div>`; return; }
+  if(!list.length){ box.innerHTML=`<div class="empty">조건에 맞는 사람이 없습니다</div>`; return; }
   list.forEach(h=>{
     const st=STATUS[h.s], ou=UNIVERSES[h.origin], au=UNIVERSES[h.at], moved=h.at!==h.origin;
     const cf=CONF[h.conf]||CONF.unknown;
@@ -1048,7 +1049,7 @@ function buildRoster(){
     row.innerHTML=`
       <div class="av" style="background:${au.hex}">${h.n.slice(0,1)}</div>
       <div><div class="nm">${h.n}</div>
-        <div class="mt"><span style="color:${cf.color}">${cf.mark}</span> ${ou.code} ${moved?`▸ <b>${au.code}</b>`:`· 원적 유지`} · SIG ${h.sig}%</div></div>
+        <div class="mt"><span style="color:${cf.color}">${cf.mark}</span> ${ou.code} ${moved?`▸ <b>${au.code}</b>`:`· 그대로`} · 정확도 ${h.sig}%</div></div>
       <div class="st" style="color:${st.color};border-color:${st.color}55">${st.label}</div>`;
     row.onclick=()=>select(h);
     box.appendChild(row);
@@ -1065,22 +1066,22 @@ function select(h){
       <div class="dname">${h.n}</div>
       <div class="dalias">${h.a}${h.actor!=="—"?" · "+h.actor:""} · ${223+idx}/${231+idx}/A</div></div>
     <div class="dgrid">
-      <div class="dg"><div class="k">원적 지구 / ORIGIN</div><div class="v" style="color:${ou.hex}">${ou.code}</div></div>
-      <div class="dg"><div class="k">현재 관측 / LOCATED</div>
-        <div class="v ${moved?'glow':''}" style="color:${moved?'#FFEDAC':au.hex}">${au.code}${moved?' ▸ 이탈':''}</div></div>
-      <div class="dg"><div class="k">상태 / STATUS</div><div class="v" style="color:${st.color}">${st.en}</div></div>
-      <div class="dg"><div class="k">신뢰도 / CONFIDENCE</div>
+      <div class="dg"><div class="k">원래 지구</div><div class="v" style="color:${ou.hex}">${ou.code}</div></div>
+      <div class="dg"><div class="k">지금 있는 곳</div>
+        <div class="v ${moved?'glow':''}" style="color:${moved?'#FFEDAC':au.hex}">${au.code}${moved?' ▸ 넘어감':''}</div></div>
+      <div class="dg"><div class="k">상태</div><div class="v" style="color:${st.color}">${st.en}</div></div>
+      <div class="dg"><div class="k">근거</div>
         <div class="v" style="color:${cf.color}">${cf.mark} ${cf.en}</div></div>
     </div>
     <div style="padding:12px 18px;border-bottom:1px solid var(--line)">
-      <div class="mono" style="font-size:8.5px;letter-spacing:1.5px;color:var(--dim)">관측 근거 / SOURCE</div>
+      <div class="mono" style="font-size:8.5px;letter-spacing:1.5px;color:var(--dim)">어디서 확인했나</div>
       <div style="font-size:11.5px;margin-top:5px;color:${cf.color};line-height:1.5">${h.src}</div>
       ${h.via ? `<div class="mono" style="font-size:9px;color:var(--burnt);margin-top:7px;letter-spacing:.6px">
-        경유 이력 ▸ ${UNIVERSES[h.via].code} 출현 후 ${au.code} 귀환</div>` : ""}
-      <div class="mono" style="font-size:8.5px;color:var(--faint);margin-top:6px">최종 관측 ${lastSeen(h)}</div>
+        이동 기록 ▸ ${UNIVERSES[h.via].code}에 나타났다가 ${au.code}로 돌아감</div>` : ""}
+      <div class="mono" style="font-size:8.5px;color:var(--faint);margin-top:6px">마지막 확인 ${lastSeen(h)}</div>
     </div>
     <div class="dnote">${h.note}</div>
-    <div class="dbar"><div class="k">SIGNAL STRENGTH — ${h.sig}%</div>
+    <div class="dbar"><div class="k">위치 정확도 ${h.sig}%</div>
       <div class="btrack"><div class="bfill" style="width:${h.sig}%;background:${st.color};box-shadow:0 0 10px ${st.color}"></div></div></div>
     <div class="dnote" style="border-top:1px solid var(--line);color:var(--dim);font-size:11.5px">
       <b style="color:var(--amber)">${au.code} · ${au.name}</b> — ${au.desc}</div>`;
@@ -1100,7 +1101,7 @@ function buildLegend(){
     l.appendChild(d);
   });
   const d2=document.createElement("div"); d2.className="lg";
-  d2.innerHTML=`<i style="background:transparent;border:1px solid #FFEDAC;transform:rotate(45deg);border-radius:0"></i>미분류 신호 — 클릭해 보고`;
+  d2.innerHTML=`<i style="background:transparent;border:1px solid #FFEDAC;transform:rotate(45deg);border-radius:0"></i>반짝이는 표시 — 누르면 신고`;
   l.appendChild(d2);
 }
 function buildKeyrow(){
@@ -1113,11 +1114,11 @@ function buildKeyrow(){
 
 /* ============================ LOG ============================ */
 const AMBIENT = [
-  h => `<b>${h.n}</b> 좌표 갱신 — ${UNIVERSES[h.at].code} 구역 내 이동 확인`,
-  h => `${UNIVERSES[h.at].code}에서 <b>${h.n}</b> 신호 재포착 · SIG ${h.sig}%`,
-  h => `<b>${h.n}</b> 시간선 간섭 반응 검출 — 관측 등급 유지`,
-  h => `수렴점 방향 에너지 증가 · <b>${UNIVERSES[h.at].code}</b> 경계 불안정`,
-  h => `TEMPAD SIGNAL MATCH · <b>${h.a}</b> 대조 완료`,
+  h => `<b>${h.n}</b> 위치 갱신 — ${UNIVERSES[h.at].code} 안에서 움직임`,
+  h => `${UNIVERSES[h.at].code}에서 <b>${h.n}</b> 신호 재포착 · 정확도 ${h.sig}%`,
+  h => `<b>${h.n}</b> 이상 반응 감지 — 등급 그대로`,
+  h => `<b>${UNIVERSES[h.at].code}</b> 경계가 흔들리는 중`,
+  h => `<b>${h.a}</b> 신원 대조 완료`,
 ];
 let evtSeed = 46470152;
 function pushLog(text, kind){
@@ -1146,7 +1147,7 @@ $("#decay-label").addEventListener("click",()=>findFragment("F4"));
 $("#code-go").onclick = submitCode;
 $("#code-in").addEventListener("keydown", e => { if(e.key === "Enter") submitCode(); });
 
-/* ============================ DEMO CONTROL ============================ */
+/* ============================ 시연용 버튼 ============================ */
 $("#d-day").onclick = ()=>{
   if(!G) return;
   const d = new Date(G.lastDay); d.setDate(d.getDate()-1);
